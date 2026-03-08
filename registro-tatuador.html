@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Tatuador — TattooDay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/tattooday.css" rel="stylesheet">
+    <style>
+        /* Selector de estilos tipo checkbox-cards */
+        .td-estilo-checks { display:flex; flex-wrap:wrap; gap:10px; }
+        .td-estilo-check  { position:relative; }
+        .td-estilo-check input[type=checkbox] { position:absolute; opacity:0; width:0; height:0; }
+        .td-estilo-check label {
+            display:flex; align-items:center; gap:8px;
+            background:rgba(255,255,255,.05);
+            border:1.5px solid var(--td-border);
+            border-radius:10px;
+            padding:8px 16px;
+            font-size:.85rem;
+            font-weight:600;
+            cursor:pointer;
+            transition:all .2s ease;
+            user-select:none;
+        }
+        .td-estilo-check label .estilo-ico { font-size:1.1rem; }
+        .td-estilo-check input:checked + label {
+            background:rgba(196,30,58,.15);
+            border-color:var(--td-accent-red);
+            color:var(--td-text-light);
+        }
+        .td-estilo-check input:checked + label::after {
+            content:'\F26A'; font-family:'bootstrap-icons';
+            margin-left:4px; color:var(--td-accent-red); font-size:.9rem;
+        }
+        .td-estilo-check label:hover { border-color:var(--td-accent-red); }
+        /* Separador de sección */
+        .td-seccion-sep {
+            display:flex; align-items:center; gap:12px;
+            margin:20px 0 8px;
+            font-family:'Roboto Condensed',sans-serif;
+            font-size:.78rem; text-transform:uppercase; letter-spacing:1px;
+            color:var(--td-accent-red);
+        }
+        .td-seccion-sep::before,.td-seccion-sep::after {
+            content:''; flex:1; height:1px;
+            background:rgba(196,30,58,.25);
+        }
+    </style>
+</head>
+<body class="td-page-bg">
+
+<nav class="navbar navbar-expand-lg td-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">TATTOODAY</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="td-btn-outline ms-2 td-btn-sm" href="login.html">Ya tengo cuenta</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-5" style="max-width:600px;padding-top:100px !important;">
+  <div class="text-center mb-4 td-anim-down">
+    <a href="elige-rol.html" style="color:var(--td-text-muted);font-size:0.85rem;text-decoration:none;">
+      <i class="bi bi-arrow-left me-1"></i>Cambiar tipo de cuenta
+    </a>
+    <p class="font-marker mb-1 mt-3" style="color:var(--td-accent-red);font-size:1.1rem;">Expande tu negocio</p>
+    <h1 class="td-section-title">REGISTRO DE TATUADOR</h1>
+    <div class="td-divider mx-auto"></div>
+  </div>
+
+  <div class="td-form-container td-anim-up">
+    <form id="formRegistroTatuador">
+      <div class="row g-3">
+
+        <!-- ── Cuenta ── -->
+        <div class="col-12"><div class="td-seccion-sep">Datos de cuenta</div></div>
+        <div class="col-md-6">
+          <label class="td-label">Nombre completo</label>
+          <input type="text" id="nombre_completo" class="form-control td-form-control" placeholder="Tu nombre real" required>
+        </div>
+        <div class="col-md-6">
+          <label class="td-label">Nombre artístico</label>
+          <input type="text" id="nombre" class="form-control td-form-control" placeholder="Como te conocen" required>
+        </div>
+        <div class="col-12">
+          <label class="td-label">Correo electrónico</label>
+          <input type="email" id="correo" class="form-control td-form-control" placeholder="tu@correo.com" required>
+        </div>
+        <div class="col-md-6">
+          <label class="td-label">Contraseña</label>
+          <input type="password" id="contrasena" class="form-control td-form-control" placeholder="Mín. 6 caracteres" minlength="6" required>
+        </div>
+        <div class="col-md-6">
+          <label class="td-label">Repetir contraseña</label>
+          <input type="password" id="contrasena2" class="form-control td-form-control" placeholder="Confirma" minlength="6" required>
+        </div>
+
+        <!-- ── Profesional ── -->
+        <div class="col-12"><div class="td-seccion-sep">Información profesional</div></div>
+        <div class="col-12">
+          <label class="td-label">Núm. de funcionamiento SSA</label>
+          <input type="text" id="num_ssa" class="form-control td-form-control" placeholder="SSA-123456" required>
+        </div>
+        <div class="col-md-6">
+          <label class="td-label">Teléfono de contacto</label>
+          <input type="tel" id="telefono" class="form-control td-form-control" placeholder="+52 55 0000 0000" required>
+        </div>
+        <div class="col-md-6">
+          <label class="td-label">Instagram <span style="color:var(--td-text-muted);font-weight:400;">(opcional)</span></label>
+          <input type="text" id="instagram" class="form-control td-form-control" placeholder="@tunombre">
+        </div>
+
+        <!-- ── Ubicación para búsqueda ── -->
+        <div class="col-12"><div class="td-seccion-sep">Ubicación <span style="font-size:.72rem;text-transform:none;letter-spacing:0;color:var(--td-text-muted);">(usada en el buscador de artistas)</span></div></div>
+        <div class="col-md-6">
+          <label class="td-label">Estado <i class="bi bi-info-circle ms-1" style="color:var(--td-text-muted);font-size:.8rem;" title="Donde está tu estudio — aparece en búsquedas"></i></label>
+          <select id="estado_estudio" class="form-select td-select" required>
+            <option value="">Selecciona un estado</option>
+            <option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option>
+            <option>Campeche</option><option>Chiapas</option><option>Chihuahua</option>
+            <option>Ciudad de México</option><option>Coahuila</option><option>Colima</option>
+            <option>Durango</option><option>Estado de México</option><option>Guanajuato</option>
+            <option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option>
+            <option>Michoacán</option><option>Morelos</option><option>Nayarit</option>
+            <option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option>
+            <option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option>
+            <option>Sinaloa</option><option>Sonora</option><option>Tabasco</option>
+            <option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option>
+            <option>Yucatán</option><option>Zacatecas</option>
+          </select>
+        </div>
+        <div class="col-md-6" id="grupo-ciudad" style="display:none;">
+          <label class="td-label">Ciudad</label>
+          <select id="ciudad_estudio" class="form-select td-select">
+            <option value="">Selecciona una ciudad</option>
+          </select>
+        </div>
+
+        <!-- ── Estudio ── -->
+        <div class="col-12"><div class="td-seccion-sep">Datos del estudio</div></div>
+        <div class="col-12">
+          <label class="td-label">Nombre del estudio</label>
+          <input type="text" id="nombre_estudio" class="form-control td-form-control" placeholder="Ej: Ink Studio, Dark Art Tattoo" required>
+        </div>
+        <div class="col-12">
+          <label class="td-label">Dirección del local <span style="color:var(--td-text-muted);font-weight:400;">(calle, colonia, número)</span></label>
+          <input type="text" id="calle" class="form-control td-form-control" placeholder="Ej: Calle Reforma 456, Col. Centro">
+          <div class="form-text" style="color:var(--td-text-muted);font-size:.78rem;">Esta información aparece en tu perfil, no afecta las búsquedas.</div>
+        </div>
+
+        <!-- ── Estilos ── -->
+        <div class="col-12"><div class="td-seccion-sep">Estilos que dominas</div></div>
+        <div class="col-12">
+          <label class="td-label mb-2">Selecciona todos los que apliquen</label>
+          <div class="td-estilo-checks" id="estilosChecks">
+            <div class="td-estilo-check"><input type="checkbox" id="e1" value="1" name="estilo"><label for="e1"><span class="estilo-ico">🎨</span>Realismo</label></div>
+            <div class="td-estilo-check"><input type="checkbox" id="e2" value="2" name="estilo"><label for="e2"><span class="estilo-ico">⚓</span>Old School</label></div>
+            <div class="td-estilo-check"><input type="checkbox" id="e3" value="3" name="estilo"><label for="e3"><span class="estilo-ico">✏️</span>Fine Line</label></div>
+            <div class="td-estilo-check"><input type="checkbox" id="e4" value="4" name="estilo"><label for="e4"><span class="estilo-ico">◼️</span>Blackwork</label></div>
+            <div class="td-estilo-check"><input type="checkbox" id="e5" value="5" name="estilo"><label for="e5"><span class="estilo-ico">🌀</span>Tribal</label></div>
+            <div class="td-estilo-check"><input type="checkbox" id="e6" value="6" name="estilo"><label for="e6"><span class="estilo-ico">🔺</span>Geométrico</label></div>
+            <div class="td-estilo-check"><input type="checkbox" id="e7" value="7" name="estilo"><label for="e7"><span class="estilo-ico">✍️</span>Lettering</label></div>
+            <div class="td-estilo-check"><input type="checkbox" id="e8" value="8" name="estilo"><label for="e8"><span class="estilo-ico">💧</span>Acuarela</label></div>
+            <div class="td-estilo-check"><input type="checkbox" id="e9" value="9" name="estilo"><label for="e9"><span class="estilo-ico">🎭</span>Neo Tradicional</label></div>
+            <div class="td-estilo-check"><input type="checkbox" id="e10" value="10" name="estilo"><label for="e10"><span class="estilo-ico">🐉</span>Japanese</label></div>
+          </div>
+          <div id="estilos-error" class="d-none mt-2" style="color:var(--td-accent-red);font-size:.82rem;">
+            <i class="bi bi-exclamation-circle me-1"></i>Selecciona al menos un estilo.
+          </div>
+        </div>
+
+        <div class="col-12 mt-2">
+          <button type="submit" class="td-btn-primary w-100">
+            <i class="bi bi-brush me-2"></i>Registrarme como tatuador
+          </button>
+        </div>
+      </div>
+    </form>
+    <p class="text-center mt-3 mb-0" style="color:var(--td-text-muted);font-size:0.85rem;">
+      ¿Ya tienes cuenta?
+      <a href="login.html" style="color:var(--td-accent-red);font-weight:600;text-decoration:none;">Inicia sesión</a>
+    </p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+const CIUDADES = {
+    'Aguascalientes':['Aguascalientes','Calvillo','Rincón de Romos'],
+    'Baja California':['Tijuana','Mexicali','Ensenada','Tecate'],
+    'Baja California Sur':['La Paz','Los Cabos','Loreto'],
+    'Campeche':['Campeche','Ciudad del Carmen','Escárcega'],
+    'Chiapas':['Tuxtla Gutiérrez','San Cristóbal','Tapachula','Palenque'],
+    'Chihuahua':['Chihuahua','Ciudad Juárez','Delicias','Cuauhtémoc'],
+    'Ciudad de México':['Álvaro Obregón','Benito Juárez','Coyoacán','Cuauhtémoc','Iztapalapa','Miguel Hidalgo','Tlalpan'],
+    'Coahuila':['Saltillo','Torreón','Monclova','Piedras Negras'],
+    'Colima':['Colima','Manzanillo','Tecomán'],
+    'Durango':['Durango','Gómez Palacio','Lerdo'],
+    'Estado de México':['Toluca','Naucalpán','Ecatepec','Tlalnepantla','Nezahualcóyotl'],
+    'Guanajuato':['León','Guanajuato','Irapuato','San Miguel de Allende','Celaya'],
+    'Guerrero':['Acapulco','Chilpancingo','Zihuatanejo','Taxco'],
+    'Hidalgo':['Pachuca','Tulancingo','Actopan','Tula'],
+    'Jalisco':['Guadalajara','Puerto Vallarta','Zapopan','Tlaquepaque','Tonalá'],
+    'Michoacán':['Morelia','Uruapan','Zamora','Lázaro Cárdenas'],
+    'Morelos':['Cuernavaca','Jiutepec','Cuautla','Yautepec'],
+    'Nayarit':['Tepic','Bahía de Banderas','Xalisco'],
+    'Nuevo León':['Monterrey','San Nicolás','San Pedro','Guadalupe','Apodaca'],
+    'Oaxaca':['Oaxaca de Juárez','Salina Cruz','Puerto Escondido','Tlacolula'],
+    'Puebla':['Puebla','Cholula','Tehuacán','Zacatlán'],
+    'Querétaro':['Querétaro','San Juan del Río','Tequisquiapan'],
+    'Quintana Roo':['Cancún','Playa del Carmen','Tulum','Cozumel','Chetumal'],
+    'San Luis Potosí':['San Luis Potosí','Ciudad Valles','Matehuala'],
+    'Sinaloa':['Culiacán','Mazatlán','Los Mochis'],
+    'Sonora':['Hermosillo','Obregón','Navojoa','Puerto Peñasco'],
+    'Tabasco':['Villahermosa','Comalcalco','Paraíso'],
+    'Tamaulipas':['Ciudad Victoria','Tampico','Matamoros','Reynosa'],
+    'Tlaxcala':['Tlaxcala','Apizaco','Huamantla'],
+    'Veracruz':['Veracruz','Xalapa','Orizaba','Córdoba','Coatzacoalcos'],
+    'Yucatán':['Mérida','Progreso','Motul','Ticul'],
+    'Zacatecas':['Zacatecas','Fresnillo','Sombrerete']
+};
+
+document.getElementById('estado_estudio').addEventListener('change', function() {
+    const ciudades = CIUDADES[this.value] || [];
+    const grupo = document.getElementById('grupo-ciudad');
+    const sel   = document.getElementById('ciudad_estudio');
+    if (ciudades.length) {
+        grupo.style.display = 'block';
+        sel.innerHTML = '<option value="">Selecciona una ciudad</option>' +
+            ciudades.map(c => `<option>${c}</option>`).join('');
+    } else {
+        grupo.style.display = 'none';
+    }
+});
+
+document.getElementById('formRegistroTatuador').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pass1 = document.getElementById('contrasena').value;
+    const pass2 = document.getElementById('contrasena2').value;
+    if (pass1 !== pass2) { TattooDay.notify('Las contraseñas no coinciden', {type:'warning'}); return; }
+    if (pass1.length < 6)  { TattooDay.notify('Contraseña mínimo 6 caracteres', {type:'warning'}); return; }
+
+    const estado = document.getElementById('estado_estudio').value;
+    const ciudad = document.getElementById('ciudad_estudio').value;
+    if (!estado) { TattooDay.notify('Selecciona tu estado', {type:'warning'}); return; }
+
+    // Validar estilos
+    const estilosIds = Array.from(document.querySelectorAll('#estilosChecks input:checked')).map(cb => parseInt(cb.value));
+    if (!estilosIds.length) {
+        document.getElementById('estilos-error').classList.remove('d-none');
+        document.getElementById('estilosChecks').scrollIntoView({behavior:'smooth', block:'center'});
+        return;
+    }
+    document.getElementById('estilos-error').classList.add('d-none');
+
+    try {
+        const res = await fetch('registro.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                tipo:            'artista',
+                nombre:          document.getElementById('nombre_completo').value.trim(),
+                nombre_artistico: document.getElementById('nombre').value.trim(),
+                correo:          document.getElementById('correo').value.trim(),
+                contrasena:      pass1,
+                num_ssa:         document.getElementById('num_ssa').value.trim(),
+                telefono:        document.getElementById('telefono').value.trim(),
+                instagram:       document.getElementById('instagram').value.trim(),
+                estado,
+                ciudad,
+                nombre_estudio:  document.getElementById('nombre_estudio').value.trim(),
+                calle:           document.getElementById('calle').value.trim(),
+                estilos:         estilosIds
+            })
+        });
+        const data = await res.json();
+        if (data.exito) {
+            TattooDay.notify('¡Registro exitoso! Ya puedes iniciar sesión.', {type:'success'});
+            setTimeout(() => window.location.href = 'login.html', 1400);
+        } else {
+            TattooDay.notify(data.error || 'Error al registrar', {type:'error'});
+        }
+    } catch(_) { TattooDay.notify('Error de conexión', {type:'error'}); }
+});
+</script>
+</body>
+</html>

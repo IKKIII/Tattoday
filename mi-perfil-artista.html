@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+        <script>
+    fetch('auth.php').then(function(r){return r.json();}).then(function(d){if(!d.autenticado)window.location.replace('login.html');}).catch(function(){window.location.replace('login.html');});
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil Artista — TattooDay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/tattooday.css" rel="stylesheet">
+</head>
+<body class="td-page-bg">
+
+<nav class="navbar navbar-expand-lg td-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">TATTOODAY</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="bi bi-list text-light fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="informacion.html"><i class="bi bi-info-circle me-1"></i>Información</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="TattooDay.logout();return false;" style="color:var(--td-text-muted)!important;font-size:.85rem;"><i class="bi bi-box-arrow-right me-1"></i>Salir</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-4" style="max-width:860px;padding-top:86px!important;">
+
+  <!-- Tabs -->
+  <div class="td-tabs mb-4 td-anim-down">
+    <button class="td-tab active" data-tab="perfil"><i class="bi bi-person me-2"></i>Mi Perfil</button>
+    <button class="td-tab" data-tab="obras"><i class="bi bi-images me-2"></i>Mis Obras</button>
+    <button class="td-tab" data-tab="nueva"><i class="bi bi-plus-circle me-2"></i>Subir Obra</button>
+  </div>
+
+  <!-- ── TAB PERFIL ── -->
+  <div id="tab-perfil" class="tab-pane td-anim-up">
+    <div class="td-card p-4 mb-4">
+      <!-- Avatar + foto -->
+      <div class="d-flex flex-column flex-md-row gap-4 align-items-start mb-4">
+        <div class="text-center" style="flex-shrink:0;">
+          <div class="position-relative d-inline-block">
+            <img id="fotoPerfilActual" src="img/perfiles/default.png" alt="Foto" class="td-avatar td-avatar-lg">
+            <label for="inputFotoPerfil" style="position:absolute;bottom:4px;right:0;background:var(--td-accent-red);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px solid var(--td-bg-dark);">
+              <i class="bi bi-camera-fill text-white" style="font-size:.85rem;"></i>
+            </label>
+            <input type="file" id="inputFotoPerfil" accept="image/*" class="d-none">
+          </div>
+        </div>
+        <div class="flex-grow-1 w-100">
+          <h2 class="font-bebas mb-1" id="nombreMostrado" style="font-size:1.8rem;letter-spacing:2px;">Cargando...</h2>
+          <p style="color:var(--td-text-muted);font-size:.85rem;" id="estudioMostrado"></p>
+        </div>
+      </div>
+      <form id="formEditarPerfil">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="td-label">Nombre artístico</label>
+            <input type="text" id="nombrePerfil" class="form-control td-form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="td-label">Nombre del estudio</label>
+            <input type="text" id="estudioPerfil" class="form-control td-form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="td-label">Teléfono</label>
+            <input type="tel" id="telefonoPerfil" class="form-control td-form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="td-label">Instagram</label>
+            <input type="text" id="instagramPerfil" class="form-control td-form-control" placeholder="@tunombre">
+          </div>
+
+          <!-- Ubicación para búsqueda -->
+          <div class="col-12" style="border-top:1px solid var(--td-border);padding-top:14px;margin-top:4px;">
+            <div style="font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--td-accent-red);margin-bottom:10px;">
+              <i class="bi bi-geo-alt me-1"></i>Ubicación — aparece en búsquedas
+            </div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="td-label">Estado</label>
+                <select id="estadoPerfil" class="form-select td-select">
+                  <option value="">Sin especificar</option>
+                  <option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option>
+                  <option>Campeche</option><option>Chiapas</option><option>Chihuahua</option>
+                  <option>Ciudad de México</option><option>Coahuila</option><option>Colima</option>
+                  <option>Durango</option><option>Estado de México</option><option>Guanajuato</option>
+                  <option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option>
+                  <option>Michoacán</option><option>Morelos</option><option>Nayarit</option>
+                  <option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option>
+                  <option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option>
+                  <option>Sinaloa</option><option>Sonora</option><option>Tabasco</option>
+                  <option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option>
+                  <option>Yucatán</option><option>Zacatecas</option>
+                </select>
+              </div>
+              <div class="col-md-6" id="grupoCiudadPerfil">
+                <label class="td-label">Ciudad</label>
+                <select id="ciudadPerfil" class="form-select td-select">
+                  <option value="">Selecciona primero el estado</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dirección física del local -->
+          <div class="col-12">
+            <label class="td-label">Dirección del local <span style="color:var(--td-text-muted);font-weight:400;">(calle, colonia, número)</span></label>
+            <input type="text" id="callePerfil" class="form-control td-form-control" placeholder="Ej: Calle Reforma 456, Col. Centro">
+            <div class="form-text" style="color:var(--td-text-muted);font-size:.75rem;">Solo aparece en tu perfil público, no en los filtros de búsqueda.</div>
+          </div>
+
+          <!-- Estilos con checkboxes -->
+          <div class="col-12" style="border-top:1px solid var(--td-border);padding-top:14px;margin-top:4px;">
+            <label class="td-label mb-2">Estilos que dominas</label>
+            <div class="td-estilo-checks" id="estilosChecksPerfil">
+              <div class="td-estilo-check"><input type="checkbox" id="pe1" value="1"><label for="pe1"><span class="estilo-ico">🎨</span>Realismo</label></div>
+              <div class="td-estilo-check"><input type="checkbox" id="pe2" value="2"><label for="pe2"><span class="estilo-ico">⚓</span>Old School</label></div>
+              <div class="td-estilo-check"><input type="checkbox" id="pe3" value="3"><label for="pe3"><span class="estilo-ico">✏️</span>Fine Line</label></div>
+              <div class="td-estilo-check"><input type="checkbox" id="pe4" value="4"><label for="pe4"><span class="estilo-ico">◼️</span>Blackwork</label></div>
+              <div class="td-estilo-check"><input type="checkbox" id="pe5" value="5"><label for="pe5"><span class="estilo-ico">🌀</span>Tribal</label></div>
+              <div class="td-estilo-check"><input type="checkbox" id="pe6" value="6"><label for="pe6"><span class="estilo-ico">🔺</span>Geométrico</label></div>
+              <div class="td-estilo-check"><input type="checkbox" id="pe7" value="7"><label for="pe7"><span class="estilo-ico">✍️</span>Lettering</label></div>
+              <div class="td-estilo-check"><input type="checkbox" id="pe8" value="8"><label for="pe8"><span class="estilo-ico">💧</span>Acuarela</label></div>
+              <div class="td-estilo-check"><input type="checkbox" id="pe9" value="9"><label for="pe9"><span class="estilo-ico">🎭</span>Neo Tradicional</label></div>
+              <div class="td-estilo-check"><input type="checkbox" id="pe10" value="10"><label for="pe10"><span class="estilo-ico">🐉</span>Japanese</label></div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label class="td-label">Descripción / Biografía</label>
+            <textarea id="descripcionPerfil" class="form-control td-form-control" rows="3"></textarea>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="td-btn-primary">
+              <i class="bi bi-check-lg me-2"></i>Guardar cambios
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── TAB OBRAS ── -->
+  <div id="tab-obras" class="tab-pane d-none">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="font-bebas mb-0" style="font-size:1.5rem;letter-spacing:1px;">MIS OBRAS</h3>
+      <button class="td-btn-primary td-btn-sm" onclick="activarTab('nueva')"><i class="bi bi-plus me-1"></i>Subir nueva</button>
+    </div>
+    <div id="galeria-mis-obras" class="row g-3"></div>
+  </div>
+
+  <!-- ── TAB NUEVA OBRA ── -->
+  <div id="tab-nueva" class="tab-pane d-none">
+    <div class="td-card p-4">
+      <h3 class="font-bebas mb-1" style="font-size:1.5rem;letter-spacing:1px;">SUBIR NUEVA OBRA</h3>
+      <div class="td-divider"></div>
+      <form id="formNuevoPost">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="td-label">Imagen de la obra</label>
+            <input type="file" id="inputImagenPost" accept="image/*" class="form-control td-form-control" required>
+            <div id="vistaPreviaPost" class="mt-2" style="background:rgba(255,255,255,.04);border:2px dashed var(--td-border);border-radius:8px;min-height:180px;display:flex;align-items:center;justify-content:center;color:var(--td-text-muted);font-size:.85rem;">
+              Sin imagen seleccionada
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="td-label">Descripción</label>
+            <textarea id="descPost" class="form-control td-form-control" rows="4" required></textarea>
+            <label class="td-label mt-3">Estilo</label>
+            <select id="estiloPost" class="form-select td-select" required>
+              <option value="">Selecciona un estilo</option>
+              <option value="1">Realismo</option><option value="2">Old School</option>
+              <option value="3">Fine Line</option><option value="4">Blackwork</option>
+              <option value="5">Tribal</option><option value="6">Geométrico</option>
+              <option value="7">Lettering</option>
+            </select>
+            <label class="td-label mt-3">Título <span style="color:var(--td-text-muted);font-weight:400;">(opcional)</span></label>
+            <input type="text" id="tituloPost" class="form-control td-form-control" placeholder="Ej: Rosa realista en el brazo">
+          </div>
+          <div class="col-12 mt-2">
+            <button type="submit" class="td-btn-primary">
+              <i class="bi bi-upload me-2"></i>Publicar obra
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal confirmación -->
+<div class="td-modal-overlay" id="modal-conf">
+  <div class="td-modal-box">
+    <h3 class="td-modal-title" id="modal-conf-titulo"></h3>
+    <p id="modal-conf-msg" style="color:var(--td-text-muted);"></p>
+    <div class="td-modal-footer">
+      <button class="td-btn-outline td-btn-sm" onclick="cerrarModalConf()">Cancelar</button>
+      <button class="td-btn-primary td-btn-sm" onclick="confirmarAccion()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal editar comentario -->
+<div class="td-modal-overlay" id="modal-edit-com">
+  <div class="td-modal-box">
+    <button class="td-modal-close" onclick="cerrarEditCom()">&times;</button>
+    <h3 class="td-modal-title">Editar comentario</h3>
+    <textarea id="textarea-edit-com" class="form-control td-form-control" rows="4" maxlength="500" style="resize:none;"></textarea>
+    <div style="text-align:right;color:var(--td-text-muted);font-size:.8rem;margin-top:4px;"><span id="cnt-edit">0</span>/500</div>
+    <div class="td-modal-footer">
+      <button class="td-btn-outline td-btn-sm" onclick="cerrarEditCom()">Cancelar</button>
+      <button class="td-btn-primary td-btn-sm" onclick="guardarEditCom()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+// ═══ TABS ═══
+function activarTab(tabId){
+    document.querySelectorAll('.td-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelector(`[data-tab="${tabId}"]`)?.classList.add('active');
+    document.querySelectorAll('.tab-pane').forEach(p=>{p.classList.add('d-none');});
+    document.getElementById('tab-'+tabId).classList.remove('d-none');
+    if(tabId==='obras')cargarObras();
+}
+document.querySelectorAll('.td-tab').forEach(t=>t.addEventListener('click',()=>activarTab(t.dataset.tab)));
+
+// ═══ CIUDADES para perfil ═══
+const CIUDADES_P={'Aguascalientes':['Aguascalientes','Calvillo','Rincón de Romos'],'Baja California':['Tijuana','Mexicali','Ensenada','Tecate'],'Baja California Sur':['La Paz','Los Cabos','Loreto'],'Campeche':['Campeche','Ciudad del Carmen','Escárcega'],'Chiapas':['Tuxtla Gutiérrez','San Cristóbal','Tapachula','Palenque'],'Chihuahua':['Chihuahua','Ciudad Juárez','Delicias','Cuauhtémoc'],'Ciudad de México':['Álvaro Obregón','Benito Juárez','Coyoacán','Cuauhtémoc','Iztapalapa','Miguel Hidalgo','Tlalpan'],'Coahuila':['Saltillo','Torreón','Monclova','Piedras Negras'],'Colima':['Colima','Manzanillo','Tecomán'],'Durango':['Durango','Gómez Palacio','Lerdo'],'Estado de México':['Toluca','Naucalpán','Ecatepec','Tlalnepantla','Nezahualcóyotl'],'Guanajuato':['León','Guanajuato','Irapuato','San Miguel de Allende','Celaya'],'Guerrero':['Acapulco','Chilpancingo','Zihuatanejo','Taxco'],'Hidalgo':['Pachuca','Tulancingo','Actopan','Tula'],'Jalisco':['Guadalajara','Puerto Vallarta','Zapopan','Tlaquepaque','Tonalá'],'Michoacán':['Morelia','Uruapan','Zamora','Lázaro Cárdenas'],'Morelos':['Cuernavaca','Jiutepec','Cuautla','Yautepec'],'Nayarit':['Tepic','Bahía de Banderas','Xalisco'],'Nuevo León':['Monterrey','San Nicolás','San Pedro','Guadalupe','Apodaca'],'Oaxaca':['Oaxaca de Juárez','Salina Cruz','Puerto Escondido','Tlacolula'],'Puebla':['Puebla','Cholula','Tehuacán','Zacatlán'],'Querétaro':['Querétaro','San Juan del Río','Tequisquiapan'],'Quintana Roo':['Cancún','Playa del Carmen','Tulum','Cozumel','Chetumal'],'San Luis Potosí':['San Luis Potosí','Ciudad Valles','Matehuala'],'Sinaloa':['Culiacán','Mazatlán','Los Mochis'],'Sonora':['Hermosillo','Obregón','Navojoa','Puerto Peñasco'],'Tabasco':['Villahermosa','Comalcalco','Paraíso'],'Tamaulipas':['Ciudad Victoria','Tampico','Matamoros','Reynosa'],'Tlaxcala':['Tlaxcala','Apizaco','Huamantla'],'Veracruz':['Veracruz','Xalapa','Orizaba','Córdoba','Coatzacoalcos'],'Yucatán':['Mérida','Progreso','Motul','Ticul'],'Zacatecas':['Zacatecas','Fresnillo','Sombrerete']};
+function actualizarCiudadesPerfil(estadoVal,ciudadActual){
+    const cits=CIUDADES_P[estadoVal]||[];
+    const sel=document.getElementById('ciudadPerfil');
+    if(cits.length){
+        sel.innerHTML='<option value="">Selecciona una ciudad</option>'+cits.map(c=>`<option${c===ciudadActual?' selected':''}>${c}</option>`).join('');
+    } else {
+        sel.innerHTML='<option value="">Sin ciudades</option>';
+    }
+}
+document.getElementById('estadoPerfil').addEventListener('change',function(){actualizarCiudadesPerfil(this.value,'');});
+
+// ═══ CARGAR PERFIL ═══
+async function cargarPerfil(){
+    const res=await TattooDay.apiFetch('perfil.php');
+    const p=res.data; if(!p)return;
+    document.getElementById('nombrePerfil').value=p.nombre||'';
+    document.getElementById('estudioPerfil').value=p.nombre_estudio||'';
+    document.getElementById('telefonoPerfil').value=p.telefono||'';
+    document.getElementById('instagramPerfil').value=p.instagram||'';
+    document.getElementById('callePerfil').value=p.direccion_estudio||'';
+    document.getElementById('descripcionPerfil').value=p.descripcion||'';
+    document.getElementById('nombreMostrado').textContent=p.nombre||'Artista';
+    document.getElementById('estudioMostrado').textContent=p.nombre_estudio||'';
+    if(p.foto_perfil)document.getElementById('fotoPerfilActual').src=p.foto_perfil;
+    // Poblar estado/ciudad desde usuarios.ubicacion ("Ciudad, Estado")
+    if(p.ubicacion){
+        const parts=p.ubicacion.split(',').map(s=>s.trim());
+        const estadoVal=parts.length>=2?parts[parts.length-1]:parts[0];
+        const ciudadVal=parts.length>=2?parts.slice(0,-1).join(', '):'';
+        const selEstado=document.getElementById('estadoPerfil');
+        Array.from(selEstado.options).forEach(o=>{if(o.value===estadoVal||o.text===estadoVal)o.selected=true;});
+        actualizarCiudadesPerfil(estadoVal,ciudadVal);
+    }
+    // Marcar checkboxes de estilos según ids devueltos
+    const idsActivos=(p.estilos_ids||'').split(',').map(s=>parseInt(s.trim())).filter(Boolean);
+    document.querySelectorAll('#estilosChecksPerfil input[type=checkbox]').forEach(cb=>{
+        cb.checked=idsActivos.includes(parseInt(cb.value));
+    });
+}
+
+// ═══ GUARDAR PERFIL ═══
+document.getElementById('formEditarPerfil').addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    const estilosIds=Array.from(document.querySelectorAll('#estilosChecksPerfil input:checked')).map(cb=>parseInt(cb.value));
+    const datos={
+        nombre:document.getElementById('nombrePerfil').value,
+        estudio:document.getElementById('estudioPerfil').value,
+        telefono:document.getElementById('telefonoPerfil').value,
+        instagram:document.getElementById('instagramPerfil').value,
+        calle:document.getElementById('callePerfil').value,
+        estado:document.getElementById('estadoPerfil').value,
+        ciudad:document.getElementById('ciudadPerfil').value,
+        biografia:document.getElementById('descripcionPerfil').value,
+        estilos:estilosIds
+    };
+    const res=await TattooDay.apiFetch('perfil.php',{method:'POST',body:JSON.stringify(datos)});
+    if(res.ok){TattooDay.notify('Perfil guardado',{type:'success'});document.getElementById('nombreMostrado').textContent=datos.nombre;document.getElementById('estudioMostrado').textContent=datos.estudio;}
+    else TattooDay.notify(res.data?.error||'Error al guardar',{type:'error'});
+});
+
+// ═══ FOTO PERFIL ═══
+document.getElementById('inputFotoPerfil').addEventListener('change',async(e)=>{
+    const f=e.target.files[0]; if(!f)return;
+    const reader=new FileReader();
+    reader.onload=async(ev)=>{document.getElementById('fotoPerfilActual').src=ev.target.result;try{await TattooDay.apiFetch('perfil.php',{method:'POST',body:JSON.stringify({foto:ev.target.result})});TattooDay.notify('Foto actualizada',{type:'success'});}catch(_){}};
+    reader.readAsDataURL(f);
+});
+
+// ═══ CARGAR OBRAS ═══
+async function cargarObras(){
+    const res=await TattooDay.apiFetch('posts.php?mis=1');
+    const posts=Array.isArray(res.data)?res.data:(res.data||[]);
+    const c=document.getElementById('galeria-mis-obras');
+    if(!posts.length){c.innerHTML='<div class="col-12"><p style="color:var(--td-text-muted);">No tienes obras publicadas aún.</p></div>';return;}
+    c.innerHTML=posts.map(p=>`
+        <div class="col-md-4 col-sm-6">
+          <div class="td-obra-card">
+            <img src="${p.imagen}" alt="${p.titulo||''}" class="td-obra-img">
+            <button class="td-obra-del" onclick="confirmarEliminar(${p.id_post},event)">
+              <i class="bi bi-trash me-1"></i>Eliminar
+            </button>
+            <div class="p-3">
+              <div style="font-weight:600;font-size:.88rem;">${p.titulo||'Sin título'}</div>
+              <div style="color:var(--td-text-muted);font-size:.78rem;margin-top:2px;">${new Date(p.fecha_publicacion).toLocaleDateString('es-ES')}</div>
+              <button onclick="toggleComsPost(${p.id_post},event)" class="btn p-0 mt-2" style="background:none;border:none;color:var(--td-accent-red);font-size:.82rem;font-weight:600;">
+                <i class="bi bi-chat me-1"></i>${p.num_comentarios||0} comentarios
+              </button>
+              <div id="coms-post-${p.id_post}" class="d-none mt-2">
+                <div class="coms-lista-${p.id_post} mb-2" style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+                <div class="d-flex gap-2 mt-1">
+                  <textarea id="ta-com-${p.id_post}" class="form-control td-form-control flex-grow-1" rows="2" placeholder="Comentar..." style="font-size:.82rem;padding:6px 10px !important;resize:none;" maxlength="500"></textarea>
+                  <button class="td-btn-primary td-btn-sm align-self-end" onclick="enviarComArtista(${p.id_post},event)">Enviar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>`).join('');
+}
+
+function confirmarEliminar(id,event){
+    event.stopPropagation();
+    mostrarConf('Eliminar obra','¿Seguro que deseas eliminar esta obra?','_eliminarPost',[id]);
+}
+async function _eliminarPost(id){
+    const res=await TattooDay.apiFetch('posts.php',{method:'DELETE',body:JSON.stringify({id_post:id})});
+    if(res.ok){TattooDay.notify('Obra eliminada',{type:'success'});cargarObras();}
+    else TattooDay.notify('Error al eliminar',{type:'error'});
+}
+
+async function toggleComsPost(idPost,event){
+    event.stopPropagation();
+    const sec=document.getElementById(`coms-post-${idPost}`);
+    if(sec.classList.contains('d-none')){sec.classList.remove('d-none');cargarComsPost(idPost);}
+    else sec.classList.add('d-none');
+}
+async function cargarComsPost(idPost){
+    const res=await TattooDay.apiFetch(`comentarios.php?post=${idPost}`);
+    const coms=res.data||[];
+    const lista=document.querySelector(`.coms-lista-${idPost}`);
+    const s=await TattooDay.refreshSession();
+    lista.innerHTML=coms.length?coms.map(c=>`
+        <div style="background:rgba(255,255,255,.04);border-left:2px solid var(--td-accent-red);padding:8px 10px;border-radius:0 6px 6px 0;">
+            <div style="font-weight:600;font-size:.78rem;">${c.nombre} · ${new Date(c.fecha).toLocaleDateString('es-ES')}</div>
+            <div style="font-size:.82rem;margin-top:2px;">${c.contenido}</div>
+            ${s.id===c.id_usuario?`<div class="d-flex gap-2 mt-1"><button onclick="abrirEditCom(${c.id_comentario},'${c.contenido.replace(/'/g,"\\'")}',${idPost})" style="background:none;border:none;color:var(--td-text-muted);font-size:.75rem;cursor:pointer;padding:0;"><i class="bi bi-pencil me-1"></i>Editar</button><button onclick="borrarComPost(${c.id_comentario},${idPost})" style="background:none;border:none;color:var(--td-accent-red);font-size:.75rem;cursor:pointer;padding:0;"><i class="bi bi-trash me-1"></i>Eliminar</button></div>`:''}
+        </div>`).join(''):'<p style="color:var(--td-text-muted);font-size:.82rem;text-align:center;">Sin comentarios aún</p>';
+}
+async function enviarComArtista(idPost,event){
+    event.stopPropagation();
+    const ta=document.getElementById(`ta-com-${idPost}`);
+    const contenido=ta.value.trim(); if(!contenido){TattooDay.notify('Escribe algo',{type:'warning'});return;}
+    const res=await TattooDay.apiFetch('comentarios.php',{method:'POST',body:JSON.stringify({id_post:idPost,contenido})});
+    if(res.ok){ta.value='';cargarComsPost(idPost);TattooDay.notify('Comentario publicado',{type:'success'});}
+    else TattooDay.notify('Error',{type:'error'});
+}
+function borrarComPost(id,idPost){mostrarConf('Eliminar comentario','¿Seguro que deseas eliminarlo?','_borrarCom',[id,idPost]);}
+async function _borrarCom(id,idPost){const res=await TattooDay.apiFetch('comentarios.php',{method:'DELETE',body:JSON.stringify({id_comentario:id})});if(res.ok){TattooDay.notify('Eliminado',{type:'success'});cargarComsPost(idPost);}else TattooDay.notify('Error',{type:'error'});}
+
+// ═══ NUEVA OBRA ═══
+document.getElementById('inputImagenPost').addEventListener('change',(e)=>{
+    const f=e.target.files[0]; if(!f)return;
+    const reader=new FileReader();
+    reader.onload=(ev)=>{document.getElementById('vistaPreviaPost').innerHTML=`<img src="${ev.target.result}" style="max-width:100%;border-radius:6px;">`};
+    reader.readAsDataURL(f);
+});
+document.getElementById('formNuevoPost').addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    const f=document.getElementById('inputImagenPost').files[0];
+    if(!f){TattooDay.notify('Selecciona una imagen',{type:'error'});return;}
+    const reader=new FileReader();
+    reader.onload=async(ev)=>{
+        const res=await TattooDay.apiFetch('posts.php',{method:'POST',body:JSON.stringify({titulo:document.getElementById('tituloPost').value||'Sin título',descripcion:document.getElementById('descPost').value,estilo:parseInt(document.getElementById('estiloPost').value),imagen:ev.target.result})});
+        if(res.ok&&res.data?.id_post){TattooDay.notify('¡Obra publicada!',{type:'success'});document.getElementById('formNuevoPost').reset();document.getElementById('vistaPreviaPost').innerHTML='Sin imagen seleccionada';activarTab('obras');}
+        else TattooDay.notify(res.data?.error||'Error al publicar',{type:'error'});
+    };
+    reader.readAsDataURL(f);
+});
+
+// ═══ MODALES ═══
+let _confAccion=null,_confParams=null,_editComInfo=null;
+function mostrarConf(titulo,msg,accion,params){_confAccion=accion;_confParams=params;document.getElementById('modal-conf-titulo').textContent=titulo;document.getElementById('modal-conf-msg').textContent=msg;document.getElementById('modal-conf').classList.add('active');}
+function cerrarModalConf(){document.getElementById('modal-conf').classList.remove('active');_confAccion=null;}
+function confirmarAccion(){if(_confAccion&&typeof window[_confAccion]==='function')window[_confAccion](...(_confParams||[]));cerrarModalConf();}
+function abrirEditCom(id,contenido,idPost){_editComInfo={id,idPost};document.getElementById('textarea-edit-com').value=contenido;document.getElementById('cnt-edit').textContent=contenido.length;document.getElementById('modal-edit-com').classList.add('active');}
+function cerrarEditCom(){document.getElementById('modal-edit-com').classList.remove('active');_editComInfo=null;}
+document.getElementById('textarea-edit-com').addEventListener('input',e=>document.getElementById('cnt-edit').textContent=e.target.value.length);
+async function guardarEditCom(){const contenido=document.getElementById('textarea-edit-com').value.trim();if(!contenido){TattooDay.notify('No puede estar vacío',{type:'warning'});return;}const res=await TattooDay.apiFetch('comentarios.php',{method:'PUT',body:JSON.stringify({id_comentario:_editComInfo.id,contenido})});if(res.ok){TattooDay.notify('Actualizado',{type:'success'});cargarComsPost(_editComInfo.idPost);cerrarEditCom();}else TattooDay.notify('Error',{type:'error'});}
+document.getElementById('modal-conf').addEventListener('click',e=>{if(e.target===e.currentTarget)cerrarModalConf();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){cerrarModalConf();cerrarEditCom();}});
+
+document.addEventListener('DOMContentLoaded',()=>{cargarPerfil();activarTab('obras');});
+</script>
+</body>
+</html>

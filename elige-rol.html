@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué tipo de cuenta? — TattooDay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/tattooday.css" rel="stylesheet">
+</head>
+<body class="td-page-bg">
+
+<nav class="navbar navbar-expand-lg td-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">TATTOODAY</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="bi bi-list text-light fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="td-btn-outline ms-2 td-btn-sm" href="login.html">Iniciar sesión</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="td-auth-page">
+  <div style="width:100%;max-width:560px;">
+    <div class="text-center mb-5 td-anim-down">
+      <p class="font-marker mb-1" style="color:var(--td-accent-red);font-size:1.1rem;">Únete a la comunidad</p>
+      <h1 class="td-section-title">¿QUÉ TIPO DE<br>CUENTA NECESITAS?</h1>
+      <div class="td-divider mx-auto"></div>
+      <p style="color:var(--td-text-muted);">Elige el rol que mejor se ajuste a lo que buscas en TattooDay</p>
+    </div>
+
+    <div class="row g-4 td-stagger">
+      <!-- Usuario -->
+      <div class="col-md-6">
+        <a href="registro-usuario.html" class="text-decoration-none d-block h-100">
+          <div class="td-card p-4 text-center h-100" style="cursor:pointer;">
+            <div class="mb-3" style="font-size:3.5rem;">👤</div>
+            <h3 class="font-bebas mb-2" style="font-size:1.8rem;letter-spacing:2px;color:var(--td-text-light);">
+              Soy Usuario
+            </h3>
+            <p style="color:var(--td-text-muted);font-size:0.9rem;line-height:1.6;">
+              Explora portfolios, descubre artistas locales, guarda favoritos y comenta en las obras que más te inspiran.
+            </p>
+            <ul class="list-unstyled mt-3 mb-4" style="color:var(--td-text-muted);font-size:0.85rem;text-align:left;">
+              <li class="mb-1"><i class="bi bi-check-circle-fill me-2" style="color:#28a745;"></i>Buscar artistas por estilo y ciudad</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill me-2" style="color:#28a745;"></i>Guardar favoritos</li>
+              <li><i class="bi bi-check-circle-fill me-2" style="color:#28a745;"></i>Comentar y dar likes</li>
+            </ul>
+            <span class="td-btn-outline d-block">Registrarme como usuario</span>
+          </div>
+        </a>
+      </div>
+      <!-- Artista -->
+      <div class="col-md-6">
+        <a href="registro-tatuador.html" class="text-decoration-none d-block h-100">
+          <div class="td-card p-4 text-center h-100" style="cursor:pointer;border-color:var(--td-accent-red);">
+            <div class="mb-3" style="font-size:3.5rem;">🎨</div>
+            <h3 class="font-bebas mb-2" style="font-size:1.8rem;letter-spacing:2px;color:var(--td-accent-red);">
+              Soy Tatuador
+            </h3>
+            <p style="color:var(--td-text-muted);font-size:0.9rem;line-height:1.6;">
+              Muestra tu trabajo al mundo, atrae nuevos clientes y gestiona tu perfil profesional con tu portfolio completo.
+            </p>
+            <ul class="list-unstyled mt-3 mb-4" style="color:var(--td-text-muted);font-size:0.85rem;text-align:left;">
+              <li class="mb-1"><i class="bi bi-check-circle-fill me-2" style="color:#28a745;"></i>Perfil profesional verificado</li>
+              <li class="mb-1"><i class="bi bi-check-circle-fill me-2" style="color:#28a745;"></i>Publicar tu portfolio</li>
+              <li><i class="bi bi-check-circle-fill me-2" style="color:#28a745;"></i>100% gratis, sin comisiones</li>
+            </ul>
+            <span class="td-btn-primary d-block">Registrarme como artista</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <p class="text-center mt-4" style="color:var(--td-text-muted);font-size:0.88rem;">
+      ¿Ya tienes cuenta?
+      <a href="login.html" style="color:var(--td-accent-red);font-weight:600;text-decoration:none;">Iniciar sesión</a>
+    </p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

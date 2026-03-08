@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TattooDay - Biblioteca de Elementos</title><!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"><!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet"><!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Montserrat:wght@300;400;500;600;700&amp;family=Permanent+Marker&amp;family=Roboto+Condensed:wght@400;700&amp;display=swap" rel="stylesheet"><!-- SDKs -->
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        :root {
+            --td-bg-dark: #0d0d0d;
+            --td-bg-card: rgba(26, 26, 26, 0.9);
+            --td-accent-red: #c41e3a;
+            --td-accent-crimson: #8b0000;
+            --td-text-light: #f5f5f5;
+            --td-text-muted: #a0a0a0;
+            --td-border-glow: rgba(196, 30, 58, 0.4);
+            --td-gradient: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+            color: var(--td-text-light);
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+        
+        .app-wrapper {
+            width: 100%;
+            min-height: 100%;
+            overflow-y: auto;
+            background: 
+                radial-gradient(ellipse at top left, rgba(196, 30, 58, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+        }
+        
+        /* Typography Classes */
+        .font-bebas { font-family: 'Bebas Neue', sans-serif; }
+        .font-marker { font-family: 'Permanent Marker', cursive; }
+        .font-roboto { font-family: 'Roboto Condensed', sans-serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--td-bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--td-accent-red);
+            border-radius: 4px;
+        }
+        
+        /* Navbar Styles */
+        .td-navbar {
+            background: rgba(13, 13, 13, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--td-border-glow);
+            transition: all 0.3s ease;
+        }
+        
+        .td-navbar .navbar-brand {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            background: var(--td-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: transform 0.3s ease;
+        }
+        
+        .td-navbar .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+        
+        .td-navbar .nav-link {
+            color: var(--td-text-light) !important;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .td-navbar .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--td-accent-red);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .td-navbar .nav-link:hover::after,
+        .td-navbar .nav-link.active::after {
+            width: 80%;
+        }
+        
+        .td-navbar .nav-link:hover {
+            color: var(--td-accent-red) !important;
+        }
+        
+        /* Hero Section */
+        .td-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .td-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5L35 25H55L39 37L45 57L30 45L15 57L21 37L5 25H25L30 5Z' fill='none' stroke='%23c41e3a' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+            opacity: 0.3;
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .td-hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            animation: slideInDown 1s ease-out;
+        }
+        
+        .td-hero-subtitle {
+            font-family: 'Permanent Marker', cursive;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--td-accent-red);
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+        
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Cards */
+        .td-card {
+            background: var(--td-bg-card);
+            border: 1px solid rgba(196, 30, 58, 0.2);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+        
+        .td-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--td-accent-red);
+            box-shadow: 0 20px 40px rgba(196, 30, 58, 0.3);
+        }
+        
+        .td-card-img {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .td-card:hover .td-card-img {
+            transform: scale(1.1);
+        }
+        
+        .td-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 2rem 1rem 1rem;
+        }
+        
+        /* Buttons */
+        .td-btn-primary {
+            background: var(--td-gradient);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .td-btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .td-btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .td-btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.5);
+        }
+        
+        .td-btn-outline {
+            background: transparent;
+            border: 2px solid var(--td-accent-red);
+            color: var(--td-accent-red);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .td-btn-outline:hover {
+            background: var(--td-accent-red);
+            color: white;
+            box-shadow: 0 5px 20px rgba(196, 30, 58, 0.4);
+        }
+        
+        /* Form Elements */
+        .td-form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            color: var(--td-text-light);
+            border-radius: 12px;
+            padding: 14px 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .td-form-control:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--td-accent-red);
+            box-shadow: 0 0 20px rgba(196, 30, 58, 0.3);
+            color: var(--td-text-light);
+            outline: none;
+        }
+        
+        .td-form-control::placeholder {
+            color: var(--td-text-muted);
+        }
+        
+        .td-select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            color: var(--td-text-light);
+            border-radius: 12px;
+            padding: 14px 20px;
+            cursor: pointer;
+        }
+        
+        .td-select:focus {
+            border-color: var(--td-accent-red);
+            box-shadow: 0 0 20px rgba(196, 30, 58, 0.3);
+            outline: none;
+        }
+        
+        .td-select option {
+            background: var(--td-bg-dark);
+            color: var(--td-text-light);
+        }
+        
+        /* Tags/Badges */
+        .td-tag {
+            display: inline-block;
+            background: rgba(196, 30, 58, 0.2);
+            color: var(--td-accent-red);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin: 4px;
+            border: 1px solid rgba(196, 30, 58, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .td-tag:hover, .td-tag.active {
+            background: var(--td-accent-red);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* Profile Avatar */
+        .td-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--td-accent-red);
+            box-shadow: 0 0 30px rgba(196, 30, 58, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .td-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(196, 30, 58, 0.7);
+        }
+        
+        .td-avatar-sm {
+            width: 50px;
+            height: 50px;
+            border-width: 2px;
+        }
+        
+        /* Post Card */
+        .td-post {
+            background: var(--td-bg-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(196, 30, 58, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        .td-post:hover {
+            border-color: rgba(196, 30, 58, 0.4);
+        }
+        
+        .td-post-img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+        
+        .td-post:hover .td-post-img {
+            transform: scale(1.03);
+        }
+        
+        .td-like-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--td-text-muted);
+        }
+        
+        .td-like-btn:hover, .td-like-btn.liked {
+            color: var(--td-accent-red);
+            transform: scale(1.2);
+        }
+        
+        .td-like-btn.liked {
+            animation: heartbeat 0.5s ease;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        
+        /* Comments Section */
+        .td-comment {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--td-accent-red);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Modal Styles */
+        .td-modal .modal-content {
+            background: var(--td-bg-card);
+            border: 1px solid var(--td-border-glow);
+            border-radius: 20px;
+        }
+        
+        .td-modal .modal-header {
+            border-bottom: 1px solid rgba(196, 30, 58, 0.2);
+        }
+        
+        .td-modal .btn-close {
+            filter: invert(1);
+        }
+        
+        /* Search Box */
+        .td-search-box {
+            position: relative;
+        }
+        
+        .td-search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--td-accent-red);
+        }
+        
+        .td-search-box input {
+            padding-left: 50px;
+        }
+        
+        /* Stats */
+        .td-stat {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .td-stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--td-accent-red);
+            line-height: 1;
+        }
+        
+        .td-stat-label {
+            color: var(--td-text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Social Links */
+        .td-social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(196, 30, 58, 0.1);
+            color: var(--td-accent-red);
+            font-size: 1.2rem;
+            margin: 5px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(196, 30, 58, 0.3);
+        }
+        
+        .td-social-link:hover {
+            background: var(--td-accent-red);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(196, 30, 58, 0.4);
+        }
+        
+        /* Filter Section */
+        .td-filter-section {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(196, 30, 58, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Grid Gallery */
+        .td-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        /* Loading Spinner */
+        .td-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(196, 30, 58, 0.2);
+            border-top-color: var(--td-accent-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Toast Notification */
+        .td-toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--td-bg-card);
+            border: 1px solid var(--td-accent-red);
+            border-radius: 12px;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 9999;
+            animation: slideInRight 0.5s ease;
+            box-shadow: 0 10px 40px rgba(196, 30, 58, 0.3);
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .td-toast.hide {
+            animation: slideOutRight 0.5s ease forwards;
+        }
+        
+        @keyframes slideOutRight {
+            to { opacity: 0; transform: translateX(100px); }
+        }
+        
+        /* Profile Header */
+        .td-profile-header {
+            background: linear-gradient(180deg, rgba(196, 30, 58, 0.3) 0%, transparent 100%);
+            padding: 60px 0 40px;
+            position: relative;
+        }
+        
+        .td-profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 10L60 40H90L65 60L75 90L50 70L25 90L35 60L10 40H40L50 10Z' fill='none' stroke='%23c41e3a' stroke-width='0.3' opacity='0.1'/%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        
+        /* Checkbox Custom */
+        .td-checkbox {
+            position: relative;
+            padding-left: 35px;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .td-checkbox input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+        
+        .td-checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 24px;
+            width: 24px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(196, 30, 58, 0.5);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .td-checkbox:hover input ~ .td-checkmark {
+            border-color: var(--td-accent-red);
+        }
+        
+        .td-checkbox input:checked ~ .td-checkmark {
+            background: var(--td-accent-red);
+            border-color: var(--td-accent-red);
+        }
+        
+        .td-checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 7px;
+            top: 3px;
+            width: 6px;
+            height: 12px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        
+        .td-checkbox input:checked ~ .td-checkmark:after {
+            display: block;
+        }
+        
+        /* Tabs */
+        .td-tabs {
+            border-bottom: 2px solid rgba(196, 30, 58, 0.2);
+        }
+        
+        .td-tab {
+            background: none;
+            border: none;
+            color: var(--td-text-muted);
+            padding: 15px 30px;
+            font-weight: 600;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .td-tab:hover, .td-tab.active {
+            color: var(--td-accent-red);
+        }
+        
+        .td-tab::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--td-accent-red);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .td-tab.active::after {
+            transform: scaleX(1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .td-hero-title {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+            
+            .td-avatar {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .td-filter-section {
+                padding: 15px;
+            }
+            
+            .td-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+        }
+        
+        /* Section dividers */
+        .td-section {
+            padding: 60px 0;
+            position: relative;
+        }
+        
+        .td-section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            color: var(--td-text-light);
+        }
+        
+        .td-section-subtitle {
+            color: var(--td-text-muted);
+            margin-bottom: 30px;
+        }
+        
+        .td-divider {
+            width: 80px;
+            height: 4px;
+            background: var(--td-gradient);
+            border-radius: 2px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Footer */
+        .td-footer {
+            background: rgba(13, 13, 13, 0.95);
+            border-top: 1px solid rgba(196, 30, 58, 0.2);
+            padding: 40px 0 20px;
+        }
+        
+        /* Utility classes */
+        .text-gradient {
+            background: var(--td-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glow {
+            box-shadow: 0 0 30px rgba(196, 30, 58, 0.4);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Delete confirmation inline */
+        .td-delete-confirm {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .td-delete-confirm button {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+        
+        .td-delete-yes {
+            background: var(--td-accent-red);
+            color: white;
+            border: none;
+        }
+        
+        .td-delete-no {
+            background: transparent;
+            color: var(--td-text-muted);
+            border: 1px solid var(--td-text-muted);
+        }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper" id="app"><!-- Navigation -->
+   <nav class="navbar navbar-expand-lg td-navbar sticky-top">
+    <div class="container"><a class="navbar-brand" href="#" id="site-title">TATTOODAY</a> <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <i class="bi bi-list text-light fs-2"></i> </button>
+     <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+       <li class="nav-item"><a class="nav-link active" href="#buttons">Botones</a></li>
+       <li class="nav-item"><a class="nav-link" href="#forms">Formularios</a></li>
+       <li class="nav-item"><a class="nav-link" href="#cards">Tarjetas</a></li>
+       <li class="nav-item"><a class="nav-link" href="#components">Componentes</a></li>
+       <li class="nav-item"><a class="nav-link" href="#typography">Tipografía</a></li>
+       <li class="nav-item"><a class="nav-link" href="#colors">Colores</a></li>
+      </ul>
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="container py-5"><!-- BOTONES SECTION -->
+    <section id="buttons" class="mb-5">
+     <div class="text-center mb-4">
+      <h2 class="td-section-title">BOTONES</h2>
+      <div class="td-divider"></div>
+     </div><!-- Primary Buttons -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Botones Primarios</h5>
+      <div class="row g-3">
+       <div class="col-md-3"><button class="td-btn-primary w-100">Normal</button>
+       </div>
+       <div class="col-md-3"><button class="td-btn-primary w-100" disabled>Deshabilitado</button>
+       </div>
+       <div class="col-md-3"><button class="td-btn-primary w-100"><i class="bi bi-search me-2"></i>Con Icono</button>
+       </div>
+       <div class="col-md-3"><button class="td-btn-primary w-100" style="font-size: 0.85rem; padding: 8px 20px;">Pequeño</button>
+       </div>
+      </div>
+     </div><!-- Outline Buttons -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Botones Outline</h5>
+      <div class="row g-3">
+       <div class="col-md-3"><button class="td-btn-outline w-100">Normal</button>
+       </div>
+       <div class="col-md-3"><button class="td-btn-outline w-100" disabled>Deshabilitado</button>
+       </div>
+       <div class="col-md-3"><button class="td-btn-outline w-100"><i class="bi bi-heart me-2"></i>Like</button>
+       </div>
+       <div class="col-md-3"><button class="td-btn-outline w-100" style="font-size: 0.85rem; padding: 8px 20px;">Pequeño</button>
+       </div>
+      </div>
+     </div><!-- Icon Buttons -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Botones de Icono</h5>
+      <div class="d-flex gap-3 flex-wrap"><button class="td-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></button> <button class="td-social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></button> <button class="td-social-link" aria-label="Twitter"><i class="bi bi-twitter-x"></i></button> <button class="td-social-link" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></button> <button class="td-social-link" aria-label="Correo"><i class="bi bi-envelope"></i></button> <button class="td-social-link" aria-label="Teléfono"><i class="bi bi-telephone"></i></button>
+      </div>
+     </div><!-- Button Groups -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Grupos de Botones</h5>
+      <div class="btn-group w-100" role="group"><button type="button" class="btn btn-outline-light">Opción 1</button> <button type="button" class="btn btn-outline-light active">Opción 2</button> <button type="button" class="btn btn-outline-light">Opción 3</button>
+      </div>
+     </div>
+    </section>
+    <hr style="border-color: rgba(196,30,58,0.2); margin: 4rem 0;"><!-- FORMULARIOS SECTION -->
+    <section id="forms" class="mb-5">
+     <div class="text-center mb-4">
+      <h2 class="td-section-title">FORMULARIOS</h2>
+      <div class="td-divider"></div>
+     </div><!-- Text Inputs -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Inputs de Texto</h5>
+      <div class="row g-3">
+       <div class="col-md-6"><label class="form-label">Texto Normal</label> <input type="text" class="form-control td-form-control" placeholder="Escribe aquí...">
+       </div>
+       <div class="col-md-6"><label class="form-label">Email</label> <input type="email" class="form-control td-form-control" placeholder="correo@ejemplo.com">
+       </div>
+       <div class="col-md-6"><label class="form-label">Contraseña</label> <input type="password" class="form-control td-form-control" placeholder="••••••••">
+       </div>
+       <div class="col-md-6"><label class="form-label">Teléfono</label> <input type="tel" class="form-control td-form-control" placeholder="+52 123 456 7890">
+       </div>
+       <div class="col-12"><label class="form-label">Textarea</label> <textarea class="form-control td-form-control" rows="4" placeholder="Escribe una descripción..."></textarea>
+       </div>
+      </div>
+     </div><!-- Selects -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Selectores</h5>
+      <div class="row g-3">
+       <div class="col-md-6"><label class="form-label">Select Simple</label> <select class="form-select td-select"> <option>Selecciona una opción</option> <option value="1">Opción 1</option> <option value="2">Opción 2</option> <option value="3">Opción 3</option> </select>
+       </div>
+       <div class="col-md-6"><label class="form-label">Select Múltiple</label> <select class="form-select td-select" multiple> <option selected>Opción 1</option> <option>Opción 2</option> <option>Opción 3</option> <option>Opción 4</option> </select>
+       </div>
+      </div>
+     </div><!-- Checkboxes -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Checkboxes</h5>
+      <div class="row g-3">
+       <div class="col-md-6"><label class="td-checkbox"> <input type="checkbox" checked> <span class="td-checkmark"></span> Opción seleccionada </label> <label class="td-checkbox"> <input type="checkbox"> <span class="td-checkmark"></span> Opción no seleccionada </label> <label class="td-checkbox"> <input type="checkbox" disabled> <span class="td-checkmark"></span> Opción deshabilitada </label>
+       </div>
+       <div class="col-md-6"><label class="td-checkbox"> <input type="checkbox" checked> <span class="td-checkmark"></span> Acepto los términos </label> <label class="td-checkbox"> <input type="checkbox"> <span class="td-checkmark"></span> Suscribirse a notificaciones </label> <label class="td-checkbox"> <input type="checkbox" checked> <span class="td-checkmark"></span> Recordar contraseña </label>
+       </div>
+      </div>
+     </div><!-- Radio Buttons -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Radio Buttons</h5>
+      <div class="row g-3">
+       <div class="col-md-6">
+        <div class="form-check"><input class="form-check-input" type="radio" name="option" id="radio1" checked> <label class="form-check-label text-light" for="radio1">Opción 1 (Seleccionada)</label>
+        </div>
+        <div class="form-check"><input class="form-check-input" type="radio" name="option" id="radio2"> <label class="form-check-label text-light" for="radio2">Opción 2</label>
+        </div>
+        <div class="form-check"><input class="form-check-input" type="radio" name="option" id="radio3" disabled> <label class="form-check-label text-muted" for="radio3">Opción 3 (Deshabilitada)</label>
+        </div>
+       </div>
+      </div>
+     </div><!-- Input Groups -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Grupos de Entrada</h5>
+      <div class="row g-3">
+       <div class="col-md-6"><label class="form-label">Con Icono al Inicio</label>
+        <div class="input-group"><span class="input-group-text" style="background: rgba(255,255,255,0.05); border-color: rgba(196,30,58,0.3); color: var(--td-accent-red);"> <i class="bi bi-search"></i> </span> <input type="text" class="form-control td-form-control" placeholder="Buscar...">
+        </div>
+       </div>
+       <div class="col-md-6"><label class="form-label">Con Botón al Final</label>
+        <div class="input-group"><input type="text" class="form-control td-form-control" placeholder="Suscríbete..."> <button class="td-btn-primary" type="button"><i class="bi bi-send"></i></button>
+        </div>
+       </div>
+       <div class="col-md-6"><label class="form-label">Con Prefijo y Sufijo</label>
+        <div class="input-group"><span class="input-group-text" style="background: rgba(255,255,255,0.05); border-color: rgba(196,30,58,0.3); color: var(--td-text-muted);">@</span> <input type="text" class="form-control td-form-control" placeholder="usuario"> <span class="input-group-text" style="background: rgba(255,255,255,0.05); border-color: rgba(196,30,58,0.3); color: var(--td-text-muted);">.com</span>
+        </div>
+       </div>
+       <div class="col-md-6"><label class="form-label">Rango de Precios</label>
+        <div class="input-group"><span class="input-group-text" style="background: rgba(255,255,255,0.05); border-color: rgba(196,30,58,0.3); color: var(--td-accent-red);">$</span> <input type="text" class="form-control td-form-control" placeholder="Mínimo"> <span class="input-group-text" style="background: rgba(255,255,255,0.05); border-color: rgba(196,30,58,0.3);">-</span> <input type="text" class="form-control td-form-control" placeholder="Máximo">
+        </div>
+       </div>
+      </div>
+     </div><!-- Search Box -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Buscador</h5>
+      <div class="td-search-box"><i class="bi bi-search"></i> <input type="text" class="form-control td-form-control" placeholder="Buscar artistas, estilos...">
+      </div>
+     </div><!-- Form States -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Estados del Formulario</h5>
+      <div class="row g-3">
+       <div class="col-md-6"><label class="form-label">Enfocado</label> <input type="text" class="form-control td-form-control" placeholder="Haz clic aquí..." autofocus>
+       </div>
+       <div class="col-md-6"><label class="form-label">Con Valor</label> <input type="text" class="form-control td-form-control" value="Valor completado">
+       </div>
+       <div class="col-md-6"><label class="form-label">Deshabilitado</label> <input type="text" class="form-control td-form-control" placeholder="Deshabilitado" disabled>
+       </div>
+       <div class="col-md-6"><label class="form-label">Solo Lectura</label> <input type="text" class="form-control td-form-control" value="Solo lectura" readonly>
+       </div>
+      </div>
+     </div>
+    </section>
+    <hr style="border-color: rgba(196,30,58,0.2); margin: 4rem 0;"><!-- TARJETAS SECTION -->
+    <section id="cards" class="mb-5">
+     <div class="text-center mb-4">
+      <h2 class="td-section-title">TARJETAS</h2>
+      <div class="td-divider"></div>
+     </div><!-- Tarjeta básica -->
+     <div class="row g-4 mb-4">
+      <div class="col-md-4">
+       <div class="td-card">
+        <div style="height: 200px; background: linear-gradient(135deg, var(--td-accent-red), var(--td-accent-crimson)); display: flex; align-items: center; justify-content: center;"><i class="bi bi-image" style="font-size: 4rem; color: white; opacity: 0.5;"></i>
+        </div>
+        <div class="p-3">
+         <h5 class="font-bebas mb-2">Tarjeta Simple</h5>
+         <p class="text-muted small mb-3">Esta es una tarjeta básica con imagen y contenido.</p><button class="td-btn-primary w-100" style="font-size: 0.9rem; padding: 10px;">Ver más</button>
+        </div>
+       </div>
+      </div><!-- Tarjeta con overlay -->
+      <div class="col-md-4">
+       <div class="td-card position-relative overflow-hidden" style="height: 300px; cursor: pointer;">
+        <div style="height: 100%; background: linear-gradient(135deg, #2a2a2a, #1a1a1a); display: flex; align-items: center; justify-content: center; position: relative;"><i class="bi bi-play-circle" style="font-size: 4rem; color: var(--td-accent-red); opacity: 0.7;"></i>
+         <div class="td-card-overlay" style="bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.9)); padding: 2rem 1rem 1rem;">
+          <h5 class="font-bebas mb-1">Trabajo Destacado</h5>
+          <p class="small text-muted mb-0"><i class="bi bi-geo-alt me-1"></i>Madrid, España</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Tarjeta con avatar -->
+      <div class="col-md-4">
+       <div class="td-card p-4 text-center">
+        <div class="td-avatar mx-auto mb-3" style="width: 80px; height: 80px;">
+         <div style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--td-accent-red), var(--td-accent-crimson)); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 4px solid var(--td-accent-red);"><i class="bi bi-person-fill text-white" style="font-size: 2.5rem;"></i>
+         </div>
+        </div>
+        <h5 class="font-bebas mb-1">Nombre Artista</h5>
+        <p class="text-muted small mb-2">Especialista en Realismo</p>
+        <div class="d-flex gap-2 justify-content-center"><button class="td-btn-primary" style="font-size: 0.85rem; padding: 8px 16px;">Seguir</button> <button class="td-btn-outline" style="font-size: 0.85rem; padding: 8px 16px;">Contactar</button>
+        </div>
+       </div>
+      </div>
+     </div><!-- Tarjetas con diferentes estados -->
+     <div class="row g-4">
+      <div class="col-md-3">
+       <div class="td-card p-3">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+         <h6 class="font-roboto mb-0">Tarjeta Normal</h6><i class="bi bi-bookmark text-muted"></i>
+        </div>
+        <p class="text-muted small">Estado: Normal</p>
+        <div class="d-flex gap-2"><span class="td-tag" style="font-size: 0.75rem; padding: 3px 10px;">Tag 1</span> <span class="td-tag" style="font-size: 0.75rem; padding: 3px 10px;">Tag 2</span>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-3">
+       <div class="td-card p-3" style="border-color: var(--td-accent-red); border-width: 2px;">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+         <h6 class="font-roboto mb-0" style="color: var(--td-accent-red);">Tarjeta Favorita</h6><i class="bi bi-heart-fill" style="color: var(--td-accent-red);"></i>
+        </div>
+        <p class="text-muted small">Estado: Destacada</p>
+        <div class="d-flex gap-2"><span class="td-tag active" style="font-size: 0.75rem; padding: 3px 10px;">Favorito</span>
+        </div>
+       </div>
+      </div>
+      <div class="col-md-3">
+       <div class="td-card p-3" style="opacity: 0.6;">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+         <h6 class="font-roboto mb-0">Tarjeta Inactiva</h6><i class="bi bi-lock text-muted"></i>
+        </div>
+        <p class="text-muted small">Estado: Bloqueada</p><button class="td-btn-outline w-100" style="font-size: 0.85rem; padding: 8px; opacity: 0.5;" disabled>Indisponible</button>
+       </div>
+      </div>
+      <div class="col-md-3">
+       <div class="td-card p-3" style="background: rgba(196, 30, 58, 0.1); border-color: var(--td-accent-red);">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+         <h6 class="font-roboto mb-0" style="color: var(--td-accent-red);">Tarjeta Especial</h6><i class="bi bi-star-fill" style="color: var(--td-accent-red);"></i>
+        </div>
+        <p class="text-muted small">Estado: Especial</p><button class="td-btn-primary w-100" style="font-size: 0.85rem; padding: 8px;">Accionar</button>
+       </div>
+      </div>
+     </div>
+    </section>
+    <hr style="border-color: rgba(196,30,58,0.2); margin: 4rem 0;"><!-- COMPONENTES SECTION -->
+    <section id="components" class="mb-5">
+     <div class="text-center mb-4">
+      <h2 class="td-section-title">COMPONENTES</h2>
+      <div class="td-divider"></div>
+     </div><!-- Badges -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Badges</h5>
+      <div class="d-flex flex-wrap gap-2"><span class="badge bg-danger">Nuevo</span> <span class="badge bg-success">Completado</span> <span class="badge bg-warning text-dark">En Progreso</span> <span class="badge bg-info">Información</span> <span class="badge bg-secondary">Inactivo</span> <span class="badge bg-light text-dark">Claro</span> <span class="badge bg-dark">Oscuro</span>
+      </div>
+     </div><!-- Tags/Pills -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Tags</h5>
+      <div class="d-flex flex-wrap gap-2"><span class="td-tag">Realismo</span> <span class="td-tag">Japonés</span> <span class="td-tag active">Seleccionado</span> <span class="td-tag">Tribales</span> <span class="td-tag">Blackwork</span> <span class="td-tag">Acuarela</span> <span class="td-tag">Geométrico</span>
+      </div>
+     </div><!-- Alerts -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Alertas</h5>
+      <div class="alert alert-success" role="alert"><i class="bi bi-check-circle me-2"></i><strong>Éxito!</strong> Tu perfil se ha actualizado correctamente.
+      </div>
+      <div class="alert alert-danger" role="alert"><i class="bi bi-exclamation-circle me-2"></i><strong>Error!</strong> Ocurrió un problema al procesar tu solicitud.
+      </div>
+      <div class="alert alert-warning" role="alert"><i class="bi bi-exclamation-triangle me-2"></i><strong>Advertencia!</strong> Esta acción no se puede deshacer.
+      </div>
+      <div class="alert alert-info" role="alert"><i class="bi bi-info-circle me-2"></i><strong>Información:</strong> Completa tu perfil para mejorar tu experiencia.
+      </div>
+     </div><!-- Listas -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Listas</h5>
+      <div class="row g-4">
+       <div class="col-md-6">
+        <h6 class="text-muted small mb-2">Lista sin orden:</h6>
+        <ul class="list-unstyled">
+         <li class="mb-2"><i class="bi bi-check-circle me-2 text-success"></i>Elemento 1</li>
+         <li class="mb-2"><i class="bi bi-check-circle me-2 text-success"></i>Elemento 2</li>
+         <li class="mb-2"><i class="bi bi-x-circle me-2 text-danger"></i>Elemento 3</li>
+         <li><i class="bi bi-dash-circle me-2 text-warning"></i>Elemento 4</li>
+        </ul>
+       </div>
+       <div class="col-md-6">
+        <h6 class="text-muted small mb-2">Lista numerada:</h6>
+        <ol class="text-light">
+         <li>Primer paso</li>
+         <li>Segundo paso</li>
+         <li>Tercer paso</li>
+         <li>Cuarto paso</li>
+        </ol>
+       </div>
+      </div>
+     </div><!-- Tabs -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Tabs</h5>
+      <div class="td-tabs d-flex"><button class="td-tab active"> <i class="bi bi-grid-3x3 me-2"></i>Galería </button> <button class="td-tab"> <i class="bi bi-list-ul me-2"></i>Lista </button> <button class="td-tab"> <i class="bi bi-chat-dots me-2"></i>Comentarios </button> <button class="td-tab"> <i class="bi bi-info-circle me-2"></i>Información </button>
+      </div>
+     </div><!-- Breadcrumbs -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Breadcrumbs</h5>
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb" style="background: transparent; padding: 0;">
+        <li class="breadcrumb-item"><a href="#" class="text-light text-decoration-none">Inicio</a></li>
+        <li class="breadcrumb-item"><a href="#" class="text-light text-decoration-none">Artistas</a></li>
+        <li class="breadcrumb-item"><a href="#" class="text-light text-decoration-none">Madrid</a></li>
+        <li class="breadcrumb-item active text-muted">Perfil del Artista</li>
+       </ol>
+      </nav>
+     </div><!-- Pagination -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Paginación</h5>
+      <nav aria-label="Page navigation">
+       <ul class="pagination justify-content-center">
+        <li class="page-item disabled"><a class="page-link" href="#">Anterior</a></li>
+        <li class="page-item"><a class="page-link" href="#">1</a></li>
+        <li class="page-item active"><a class="page-link" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" href="#">3</a></li>
+        <li class="page-item"><a class="page-link" href="#">4</a></li>
+        <li class="page-item"><a class="page-link" href="#">5</a></li>
+        <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
+       </ul>
+      </nav>
+     </div><!-- Tooltips -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Tooltips</h5>
+      <div class="d-flex gap-3 flex-wrap"><button class="td-btn-primary" title="Haz clic para guardar"> <i class="bi bi-save me-2"></i>Guardar </button> <button class="td-btn-outline" title="Elimina este elemento"> <i class="bi bi-trash me-2"></i>Eliminar </button> <button class="td-btn-primary" title="Descarga tu contenido"> <i class="bi bi-download me-2"></i>Descargar </button> <button class="td-btn-outline" title="Comparte con tus amigos"> <i class="bi bi-share me-2"></i>Compartir </button>
+      </div>
+     </div><!-- Modals (visual only) -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Modales (Preview)</h5>
+      <div class="td-modal-preview" style="background: rgba(0,0,0,0.5); border-radius: 12px; padding: 20px; max-width: 500px;">
+       <div class="td-card p-0" style="max-width: 100%;">
+        <div class="p-3 border-bottom" style="border-color: rgba(196,30,58,0.2);">
+         <div class="d-flex justify-content-between align-items-center">
+          <h5 class="font-bebas mb-0">Modal de Confirmación</h5><button class="btn-close" style="filter: invert(1);"></button>
+         </div>
+        </div>
+        <div class="p-3">
+         <p>¿Estás seguro de que deseas realizar esta acción? Esta acción no puede deshacerse.</p>
+        </div>
+        <div class="p-3 border-top d-flex gap-2 justify-content-end" style="border-color: rgba(196,30,58,0.2);"><button class="td-btn-outline">Cancelar</button> <button class="td-btn-primary">Confirmar</button>
+        </div>
+       </div>
+      </div>
+     </div><!-- Progress Bars -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Barras de Progreso</h5>
+      <div class="mb-3"><small class="text-muted">Completitud: 25%</small>
+       <div class="progress" style="height: 8px;">
+        <div class="progress-bar bg-danger" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+       </div>
+      </div>
+      <div class="mb-3"><small class="text-muted">Completitud: 50%</small>
+       <div class="progress" style="height: 8px;">
+        <div class="progress-bar bg-warning" role="progressbar" style="width: 50%;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+       </div>
+      </div>
+      <div class="mb-3"><small class="text-muted">Completitud: 75%</small>
+       <div class="progress" style="height: 8px;">
+        <div class="progress-bar bg-success" role="progressbar" style="width: 75%;" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+       </div>
+      </div>
+      <div><small class="text-muted">Completitud: 100%</small>
+       <div class="progress" style="height: 8px;">
+        <div class="progress-bar bg-success" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+       </div>
+      </div>
+     </div><!-- Spinners -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Spinners/Loaders</h5>
+      <div class="d-flex gap-4 flex-wrap">
+       <div class="text-center">
+        <div class="td-spinner mx-auto" style="width: 40px; height: 40px;"></div><small class="text-muted">Pequeño</small>
+       </div>
+       <div class="text-center">
+        <div class="td-spinner mx-auto" style="width: 60px; height: 60px;"></div><small class="text-muted">Mediano</small>
+       </div>
+       <div class="text-center">
+        <div class="td-spinner mx-auto" style="width: 80px; height: 80px;"></div><small class="text-muted">Grande</small>
+       </div>
+      </div>
+     </div><!-- Avatars -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Avatares</h5>
+      <div class="d-flex gap-3 flex-wrap align-items-center">
+       <div class="td-avatar" style="width: 40px; height: 40px;">
+        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--td-accent-red), var(--td-accent-crimson)); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--td-accent-red);"><i class="bi bi-person-fill text-white" style="font-size: 1rem;"></i>
+        </div>
+       </div>
+       <div class="td-avatar" style="width: 60px; height: 60px;">
+        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--td-accent-red), var(--td-accent-crimson)); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--td-accent-red);"><i class="bi bi-person-fill text-white" style="font-size: 1.5rem;"></i>
+        </div>
+       </div>
+       <div class="td-avatar" style="width: 100px; height: 100px;">
+        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--td-accent-red), var(--td-accent-crimson)); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid var(--td-accent-red);"><i class="bi bi-person-fill text-white" style="font-size: 2.5rem;"></i>
+        </div>
+       </div>
+       <div class="td-avatar" style="width: 140px; height: 140px;">
+        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--td-accent-red), var(--td-accent-crimson)); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 4px solid var(--td-accent-red);"><i class="bi bi-person-fill text-white" style="font-size: 3.5rem;"></i>
+        </div>
+       </div>
+      </div>
+     </div><!-- Badges con Contador -->
+     <div class="mb-4">
+      <h5 class="font-roboto mb-3">Badges con Contador</h5>
+      <div class="d-flex gap-4 flex-wrap">
+       <div style="position: relative; display: inline-block;"><button class="td-btn-primary"> <i class="bi bi-heart"></i> </button> <span class="badge bg-danger" style="position: absolute; top: -8px; right: -8px;">5</span>
+       </div>
+       <div style="position: relative; display: inline-block;"><button class="td-btn-primary"> <i class="bi bi-chat-dots"></i> </button> <span class="badge bg-danger" style="position: absolute; top: -8px; right: -8px;">12</span>
+       </div>
+       <div style="position: relative; display: inline-block;"><button class="td-btn-primary"> <i class="bi bi-bell"></i> </button> <span class="badge bg-danger" style="position: absolute; top: -8px; right: -8px;">99</span>
+       </div>
+      </div>
+     </div>
+    </section>
+    <hr style="border-color: rgba(196,30,58,0.2); margin: 4rem 0;"><!-- TIPOGRAFÍA SECTION -->
+    <section id="typography" class="mb-5">
+     <div class="text-center mb-4">
+      <h2 class="td-section-title">TIPOGRAFÍA</h2>
+      <div class="td-divider"></div>
+     </div><!-- Bebas Neue Font -->
+     <div class="mb-4">
+      <h5 class="text-muted small text-uppercase letter-spacing">Bebas Neue (Encabezados)</h5>
+      <p style="font-family: 'Bebas Neue', sans-serif; font-size: 3rem; letter-spacing: 3px; margin: 0;">BEBAS NEUE</p>
+      <p style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; margin: 0;">Perfecto para títulos grandes</p>
+      <p style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 1px; margin: 0;">Y también para subtítulos</p>
+     </div><!-- Permanent Marker -->
+     <div class="mb-4">
+      <h5 class="text-muted small text-uppercase letter-spacing">Permanent Marker (Cursiva)</h5>
+      <p style="font-family: 'Permanent Marker', cursive; font-size: 2rem; margin: 0;">Permanent Marker</p>
+      <p style="font-family: 'Permanent Marker', cursive; font-size: 1.5rem; margin: 0;">Para un toque artístico</p>
+     </div><!-- Montserrat -->
+     <div class="mb-4">
+      <h5 class="text-muted small text-uppercase letter-spacing">Montserrat (Cuerpo)</h5>
+      <p style="font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 700; margin: 0;">Bold - 700</p>
+      <p style="font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 600; margin: 0;">Semibold - 600</p>
+      <p style="font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 500; margin: 0;">Medium - 500</p>
+      <p style="font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 400; margin: 0;">Regular - 400</p>
+      <p style="font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 300; margin: 0;">Light - 300</p>
+     </div><!-- Roboto Condensed -->
+     <div class="mb-4">
+      <h5 class="text-muted small text-uppercase letter-spacing">Roboto Condensed (Comprimida)</h5>
+      <p style="font-family: 'Roboto Condensed', sans-serif; font-size: 1.3rem; font-weight: 700; margin: 0;">ROBOTO CONDENSED - BOLD</p>
+      <p style="font-family: 'Roboto Condensed', sans-serif; font-size: 1rem; font-weight: 400; margin: 0;">Roboto Condensed - Regular</p>
+     </div><!-- Headings -->
+     <div class="mb-4">
+      <h5 class="text-muted small text-uppercase letter-spacing">Tamaños de Encabezados</h5>
+      <h1 style="font-family: 'Bebas Neue', sans-serif; font-size: 3rem; letter-spacing: 3px; margin-bottom: 0;">H1 - Heading 1</h1>
+      <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; letter-spacing: 2px; margin-bottom: 0;">H2 - Heading 2</h2>
+      <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 1px; margin-bottom: 0;">H3 - Heading 3</h3>
+      <h4 style="font-family: 'Roboto Condensed', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 0;">H4 - Heading 4</h4>
+      <h5 style="font-family: 'Roboto Condensed', sans-serif; font-size: 1.25rem; font-weight: 700;">H5 - Heading 5</h5>
+      <h6 style="font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700;">H6 - Heading 6</h6>
+     </div><!-- Paragraph Styles -->
+     <div class="mb-4">
+      <h5 class="text-muted small text-uppercase letter-spacing">Estilos de Párrafo</h5>
+      <p class="lead">Texto principal (lead) - Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+      <p>Párrafo normal - Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p class="text-muted small">Texto pequeño y atenuado - Información adicional o secundaria.</p>
+      <p style="font-size: 0.85rem; color: var(--td-text-muted);">Extra pequeño - Para notas al pie o información de referencia.</p>
+     </div><!-- Text Utilities -->
+     <div class="mb-4">
+      <h5 class="text-muted small text-uppercase letter-spacing">Utilidades de Texto</h5>
+      <div class="row g-3">
+       <div class="col-md-6">
+        <p><strong>Texto en Negrita</strong></p>
+        <p><em>Texto en Cursiva</em></p>
+        <p><u>Texto Subrayado</u></p>
+        <p><s>Texto Tachado</s></p>
+       </div>
+       <div class="col-md-6">
+        <p class="text-uppercase">TEXTO EN MAYÚSCULAS</p>
+        <p class="text-lowercase">TEXTO EN MINÚSCULAS</p>
+        <p class="text-capitalize">texto con primera letra en mayúscula</p>
+        <p style="text-decoration: underline dotted;">Subrayado punteado</p>
+       </div>
+      </div>
+     </div><!-- Text Colors -->
+     <div class="mb-4">
+      <h5 class="text-muted small text-uppercase letter-spacing">Colores de Texto</h5>
+      <p class="text-light">Texto Claro (Principal)</p>
+      <p class="text-muted">Texto Atenuado (Secundario)</p>
+      <p style="color: var(--td-accent-red);">Texto Rojo (Acento)</p>
+      <p class="text-success">Texto Verde (Éxito)</p>
+      <p class="text-warning">Texto Amarillo (Advertencia)</p>
+      <p class="text-danger">Texto Rojo Oscuro (Error)</p>
+      <p class="text-info">Texto Cian (Información)</p>
+     </div><!-- Text Alignment -->
+     <div class="mb-4">
+      <h5 class="text-muted small text-uppercase letter-spacing">Alineación de Texto</h5>
+      <p class="text-start">Texto alineado a la izquierda</p>
+      <p class="text-center">Texto centrado</p>
+      <p class="text-end">Texto alineado a la derecha</p>
+     </div>
+    </section>
+    <hr style="border-color: rgba(196,30,58,0.2); margin: 4rem 0;"><!-- COLORES SECTION -->
+    <section id="colors" class="mb-5">
+     <div class="text-center mb-4">
+      <h2 class="td-section-title">PALETA DE COLORES</h2>
+      <div class="td-divider"></div>
+     </div><!-- Primary Colors -->
+     <div class="mb-5">
+      <h5 class="font-roboto mb-3">Colores Primarios</h5>
+      <div class="row g-3">
+       <div class="col-md-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3">
+         <div style="width: 80px; height: 80px; background: #c41e3a; border-radius: 8px; box-shadow: 0 0 30px rgba(196, 30, 58, 0.3);"></div>
+         <div>
+          <h6 class="mb-0 font-bebas">Rojo Principal</h6>
+          <p class="mb-1 text-muted small">#c41e3a</p>
+          <p class="mb-0 text-muted small">rgb(196, 30, 58)</p>
+         </div>
+        </div>
+       </div>
+       <div class="col-md-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3">
+         <div style="width: 80px; height: 80px; background: #8b0000; border-radius: 8px;"></div>
+         <div>
+          <h6 class="mb-0 font-bebas">Rojo Oscuro</h6>
+          <p class="mb-1 text-muted small">#8b0000</p>
+          <p class="mb-0 text-muted small">rgb(139, 0, 0)</p>
+         </div>
+        </div>
+       </div>
+       <div class="col-md-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3">
+         <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #c41e3a, #8b0000); border-radius: 8px; box-shadow: 0 0 30px rgba(196, 30, 58, 0.3);"></div>
+         <div>
+          <h6 class="mb-0 font-bebas">Gradiente</h6>
+          <p class="mb-1 text-muted small">Rojo → Oscuro</p>
+          <p class="mb-0 text-muted small">Efecto 3D</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Background Colors -->
+     <div class="mb-5">
+      <h5 class="font-roboto mb-3">Colores de Fondo</h5>
+      <div class="row g-3">
+       <div class="col-md-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3">
+         <div style="width: 80px; height: 80px; background: #0d0d0d; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);"></div>
+         <div>
+          <h6 class="mb-0 font-bebas">Negro Profundo</h6>
+          <p class="mb-1 text-muted small">#0d0d0d</p>
+          <p class="mb-0 text-muted small">rgb(13, 13, 13)</p>
+         </div>
+        </div>
+       </div>
+       <div class="col-md-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3">
+         <div style="width: 80px; height: 80px; background: #1a1a1a; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);"></div>
+         <div>
+          <h6 class="mb-0 font-bebas">Gris Oscuro</h6>
+          <p class="mb-1 text-muted small">#1a1a1a</p>
+          <p class="mb-0 text-muted small">rgb(26, 26, 26)</p>
+         </div>
+        </div>
+       </div>
+       <div class="col-md-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3">
+         <div style="width: 80px; height: 80px; background: rgba(26, 26, 26, 0.9); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);"></div>
+         <div>
+          <h6 class="mb-0 font-bebas">Tarjeta Translúcida</h6>
+          <p class="mb-1 text-muted small">rgba(26, 26, 26, 0.9)</p>
+          <p class="mb-0 text-muted small">Con transparencia</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Text Colors -->
+     <div class="mb-5">
+      <h5 class="font-roboto mb-3">Colores de Texto</h5>
+      <div class="row g-3">
+       <div class="col-md-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3">
+         <div style="width: 80px; height: 80px; background: #f5f5f5; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;"><span style="color: #1a1a1a; font-weight: bold;">Aa</span>
+         </div>
+         <div>
+          <h6 class="mb-0 font-bebas">Claro Principal</h6>
+          <p class="mb-1 text-muted small">#f5f5f5</p>
+          <p class="mb-0 text-muted small">rgb(245, 245, 245)</p>
+         </div>
+        </div>
+       </div>
+       <div class="col-md-6 col-lg-4">
+        <div class="d-flex align-items-center gap-3">
+         <div style="width: 80px; height: 80px; background: #a0a0a0; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><span style="color: white; font-weight: bold;">Aa</span>
+         </div>
+         <div>
+          <h6 class="mb-0 font-bebas">Gris Medio</h6>
+          <p class="mb-1 text-muted small">#a0a0a0</p>
+          <p class="mb-0 text-muted small">rgb(160, 160, 160)</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- State Colors -->
+     <div class="mb-5">
+      <h5 class="font-roboto mb-3">Colores de Estado</h5>
+      <div class="row g-3">
+       <div class="col-md-6 col-lg-3">
+        <div class="d-flex flex-column gap-2">
+         <div style="height: 50px; background: #28a745; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+          ✓ Éxito
+         </div><small class="text-muted">#28a745 / Success</small>
+        </div>
+       </div>
+       <div class="col-md-6 col-lg-3">
+        <div class="d-flex flex-column gap-2">
+         <div style="height: 50px; background: #ffc107; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: black; font-weight: bold;">
+          ⚠ Advertencia
+         </div><small class="text-muted">#ffc107 / Warning</small>
+        </div>
+       </div>
+       <div class="col-md-6 col-lg-3">
+        <div class="d-flex flex-column gap-2">
+         <div style="height: 50px; background: #dc3545; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+          ✕ Error
+         </div><small class="text-muted">#dc3545 / Danger</small>
+        </div>
+       </div>
+       <div class="col-md-6 col-lg-3">
+        <div class="d-flex flex-column gap-2">
+         <div style="height: 50px; background: #17a2b8; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+          ℹ Información
+         </div><small class="text-muted">#17a2b8 / Info</small>
+        </div>
+       </div>
+      </div>
+     </div><!-- Border & Shadow Colors -->
+     <div class="mb-5">
+      <h5 class="font-roboto mb-3">Bordes y Sombras</h5>
+      <div class="row g-3">
+       <div class="col-md-6 col-lg-4">
+        <div style="padding: 20px; background: var(--td-bg-dark); border: 2px solid rgba(196, 30, 58, 0.2); border-radius: 8px; text-align: center;"><small class="text-muted">Borde Normal</small>
+         <p class="mb-0" style="font-size: 0.8rem; font-family: monospace;">rgba(196, 30, 58, 0.2)</p>
+        </div>
+       </div>
+       <div class="col-md-6 col-lg-4">
+        <div style="padding: 20px; background: var(--td-bg-dark); border: 2px solid var(--td-accent-red); border-radius: 8px; text-align: center;"><small class="text-muted">Borde Activo</small>
+         <p class="mb-0" style="font-size: 0.8rem; font-family: monospace;">rgba(196, 30, 58, 1)</p>
+        </div>
+       </div>
+       <div class="col-md-6 col-lg-4">
+        <div style="padding: 20px; background: var(--td-bg-dark); border-radius: 8px; box-shadow: 0 0 30px rgba(196, 30, 58, 0.4); text-align: center;"><small class="text-muted">Sombra de Brillo</small>
+         <p class="mb-0" style="font-size: 0.8rem; font-family: monospace;">rgba(196, 30, 58, 0.4)</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Spacing Section -->
+    <div class="mt-5 pt-5 border-top" style="border-color: rgba(196,30,58,0.2);">
+     <p class="text-center text-muted small">Esta biblioteca contiene todos los elementos HTML disponibles en TattooDay</p>
+    </div>
+   </main><!-- Footer -->
+   <footer class="td-footer mt-5">
+    <div class="container">
+     <div class="text-center">
+      <p class="text-muted small mb-0">© 2024 TattooDay - Biblioteca de Elementos HTML</p>
+     </div>
+    </div>
+   </footer>
+  </div><!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Element SDK initialization
+    const defaultConfig = {
+      site_title: 'TATTOODAY'
+    };
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const siteTitle = document.getElementById('site-title');
+          if (siteTitle) {
+            siteTitle.textContent = config.site_title || defaultConfig.site_title;
+          }
+        },
+        mapToCapabilities: () => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['site_title', config.site_title || defaultConfig.site_title]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d72627342815266',t:'MTc3MjY0MzA3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

@@ -1,0 +1,35 @@
+/* Estilos personalizados para la biblioteca de elementos TattooDay */
+
+:root {
+  --color-navy: #0f1724;
+  --color-accent: #e63946;
+  --color-gold: #f7b733;
+  --color-light: #e6eef6;
+  --color-light-muted: #b8c5d3;
+  --font-inter: 'Inter', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+}
+
+.glass {
+  background: rgba(15, 23, 36, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-red { box-shadow: 0 0 20px rgba(230, 57, 70, 0.3); }
+.glow-gold { box-shadow: 0 0 20px rgba(247, 183, 51, 0.3); }
+
+/* Puedes agregar aquí más estilos personalizados para botones, tarjetas, inputs, etc. */

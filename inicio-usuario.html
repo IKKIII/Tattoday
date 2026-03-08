@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script>
+    fetch('auth.php').then(function(r){return r.json();}).then(function(d){if(!d.autenticado)window.location.replace('login.html');}).catch(function(){window.location.replace('login.html');});
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TattooDay — Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/tattooday.css" rel="stylesheet">
+</head>
+<body class="td-page-bg">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg td-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">TATTOODAY</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="bi bi-list text-light fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link active" href="inicio-usuario.html"><i class="bi bi-house me-1"></i>Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="informacion.html"><i class="bi bi-info-circle me-1"></i>Información</a></li>
+        <li class="nav-item"><a class="nav-link" href="mi-perfil-usuario.html"><i class="bi bi-person-circle me-1"></i>Mi Perfil</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" onclick="TattooDay.logout();return false;" style="color:var(--td-text-muted)!important;font-size:.85rem;"><i class="bi bi-box-arrow-right me-1"></i>Salir</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Banner notificaciones -->
+<div id="banner-notif" class="d-none" style="background:rgba(196,30,58,.15);border-bottom:1px solid var(--td-border);padding:10px 0;">
+  <div class="container d-flex align-items-center justify-content-between gap-2">
+    <span style="font-size:.88rem;"><i class="bi bi-bell-fill me-2" style="color:var(--td-accent-red);"></i><span id="texto-notif"></span></span>
+    <button onclick="document.getElementById('banner-notif').classList.add('d-none');sessionStorage.setItem('notif_dismissed','1');" style="background:none;border:none;color:var(--td-text-muted);font-size:1.2rem;cursor:pointer;">&times;</button>
+  </div>
+</div>
+
+<div class="container py-4" style="padding-top:30px!important;">
+  <!-- Saludo -->
+  <div class="mb-4 td-anim-down">
+    <h2 class="font-bebas" style="font-size:2rem;letter-spacing:2px;">¡BIENVENIDO, <span id="nombre-usuario" style="color:var(--td-accent-red);">USUARIO</span>!</h2>
+  </div>
+
+  <!-- Tabs principales -->
+  <div class="td-tabs mb-4">
+    <button class="td-tab active" data-tab="dashboard"><i class="bi bi-grid me-2"></i>Inicio</button>
+    <button class="td-tab" data-tab="buscar"><i class="bi bi-search me-2"></i>Buscar Artistas</button>
+    <button class="td-tab" data-tab="estilos"><i class="bi bi-palette me-2"></i>Estilos</button>
+    <button class="td-tab" data-tab="consejos"><i class="bi bi-lightbulb me-2"></i>Consejos</button>
+  </div>
+
+  <!-- ── TAB DASHBOARD ── -->
+  <div id="tab-dashboard" class="tab-pane">
+    <!-- Feed tabs + filtros -->
+    <div class="mb-3">
+      <div class="td-feed-tabs mb-3">
+        <button class="td-feed-tab active" data-feed-type="reciente">🕐 Reciente</button>
+        <button class="td-feed-tab" data-feed-type="trending">🔥 Trending</button>
+        <button class="td-feed-tab" data-feed-type="favoritos">❤️ De Favoritos</button>
+      </div>
+      <div class="td-filter-pills">
+        <button class="td-filter-pill active" data-estilo="">Todos</button>
+        <button class="td-filter-pill" data-estilo="Realismo">Realismo</button>
+        <button class="td-filter-pill" data-estilo="Old School">Old School</button>
+        <button class="td-filter-pill" data-estilo="Fine Line">Fine Line</button>
+        <button class="td-filter-pill" data-estilo="Blackwork">Blackwork</button>
+        <button class="td-filter-pill" data-estilo="Tribal">Tribal</button>
+        <button class="td-filter-pill" data-estilo="Geométrico">Geométrico</button>
+        <button class="td-filter-pill" data-estilo="Lettering">Lettering</button>
+      </div>
+    </div>
+    <div class="td-feed-container" id="feed-posts"></div>
+    <div id="feed-loading" class="d-none text-center py-4">
+      <div class="td-spinner mx-auto"></div>
+    </div>
+  </div>
+
+  <!-- ── TAB BUSCAR ── -->
+  <div id="tab-buscar" class="tab-pane d-none">
+    <div class="td-busqueda-bar">
+      <div class="td-search-box flex-grow-1">
+        <i class="bi bi-search td-search-icon"></i>
+        <input type="text" id="filtro-nombre" class="form-control td-form-control" placeholder="Buscar por nombre...">
+      </div>
+      <select id="filtro-estado" class="form-select td-select" style="width:auto;min-width:180px;">
+        <option value="">Selecciona un Estado</option>
+        <option>Aguascalientes</option><option>Baja California</option><option>Baja California Sur</option>
+        <option>Campeche</option><option>Chiapas</option><option>Chihuahua</option>
+        <option>Ciudad de México</option><option>Coahuila</option><option>Colima</option>
+        <option>Durango</option><option>Estado de México</option><option>Guanajuato</option>
+        <option>Guerrero</option><option>Hidalgo</option><option>Jalisco</option>
+        <option>Michoacán</option><option>Morelos</option><option>Nayarit</option>
+        <option>Nuevo León</option><option>Oaxaca</option><option>Puebla</option>
+        <option>Querétaro</option><option>Quintana Roo</option><option>San Luis Potosí</option>
+        <option>Sinaloa</option><option>Sonora</option><option>Tabasco</option>
+        <option>Tamaulipas</option><option>Tlaxcala</option><option>Veracruz</option>
+        <option>Yucatán</option><option>Zacatecas</option>
+      </select>
+      <select id="filtro-ciudad" class="form-select td-select d-none" style="width:auto;min-width:160px;">
+        <option value="">Todas las ciudades</option>
+      </select>
+    </div>
+    <div class="td-artistas-grid" id="resultados-artistas"></div>
+  </div>
+
+  <!-- ── TAB ESTILOS ── -->
+  <div id="tab-estilos" class="tab-pane d-none">
+    <div class="td-estilos-grid td-stagger">
+      <div class="td-estilo-mini" onclick="verEstilo('fineline')" style="position:relative;">
+        <img src="img/estilos/fineline.jpg" alt="Fine Line" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+        <div style="position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.75));"></div>
+        <div class="td-estilo-mini-body"><div class="font-bebas" style="font-size:1.1rem;letter-spacing:1px;">Fine Line</div></div>
+      </div>
+      <div class="td-estilo-mini" onclick="verEstilo('old_school')" style="position:relative;">
+        <img src="img/estilos/old_school.jpg" alt="Old School" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+        <div style="position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.75));"></div>
+        <div class="td-estilo-mini-body"><div class="font-bebas" style="font-size:1.1rem;letter-spacing:1px;">Old School</div></div>
+      </div>
+      <div class="td-estilo-mini" onclick="verEstilo('realismo')" style="position:relative;">
+        <img src="img/estilos/realismo.jpg" alt="Realismo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+        <div style="position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.75));"></div>
+        <div class="td-estilo-mini-body"><div class="font-bebas" style="font-size:1.1rem;letter-spacing:1px;">Realismo</div></div>
+      </div>
+      <div class="td-estilo-mini" onclick="verEstilo('blackwork')" style="position:relative;">
+        <img src="img/estilos/blackwork.jpg" alt="Blackwork" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+        <div style="position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.75));"></div>
+        <div class="td-estilo-mini-body"><div class="font-bebas" style="font-size:1.1rem;letter-spacing:1px;">Blackwork</div></div>
+      </div>
+      <div class="td-estilo-mini" onclick="verEstilo('tribal')" style="position:relative;">
+        <img src="img/estilos/tribal.jpg" alt="Tribal" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+        <div style="position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.75));"></div>
+        <div class="td-estilo-mini-body"><div class="font-bebas" style="font-size:1.1rem;letter-spacing:1px;">Tribal</div></div>
+      </div>
+      <div class="td-estilo-mini" onclick="verEstilo('geometrico')" style="position:relative;">
+        <img src="img/estilos/geometrico.jpg" alt="Geométrico" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+        <div style="position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.75));"></div>
+        <div class="td-estilo-mini-body"><div class="font-bebas" style="font-size:1.1rem;letter-spacing:1px;">Geométrico</div></div>
+      </div>
+      <div class="td-estilo-mini" onclick="verEstilo('lettering')" style="position:relative;">
+        <img src="img/estilos/lettering.jpg" alt="Lettering" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+        <div style="position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.75));"></div>
+        <div class="td-estilo-mini-body"><div class="font-bebas" style="font-size:1.1rem;letter-spacing:1px;">Lettering</div></div>
+      </div>
+    </div>
+    <!-- Modal zoom estilos -->
+    <div class="td-modal-overlay" id="modal-estilo-dashboard" style="z-index:1060;">
+      <div class="td-modal-box" style="max-width:680px;max-height:88vh;overflow-y:auto;padding:0;">
+        <button class="td-modal-close" onclick="cerrarEstiloModal()" style="z-index:2;top:12px;right:14px;">&times;</button>
+        <img id="dash-estilo-img" src="" alt="" style="width:100%;height:240px;object-fit:cover;display:block;border-radius:14px 14px 0 0;">
+        <div class="p-4" id="dash-estilo-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TAB CONSEJOS ── -->
+  <div id="tab-consejos" class="tab-pane d-none">
+    <h2 class="font-bebas mb-1" style="font-size:1.8rem;letter-spacing:2px;">CONSEJOS Y ADVERTENCIAS</h2>
+    <div class="td-divider"></div>
+    <div class="td-consejo-cat">
+      <h3>⚠️ Advertencias generales</h3>
+      <div class="td-consejo"><p class="mb-0">Verifica que el artista tenga número de registro sanitario (SSA) vigente antes de agendar.</p></div>
+      <div class="td-consejo"><p class="mb-0">Los perfiles son creados por los propios artistas. TattooDay no garantiza disponibilidad ni precios.</p></div>
+      <div class="td-consejo"><p class="mb-0">Nunca compartas datos bancarios o personales sensibles a través de la plataforma.</p></div>
+    </div>
+    <div class="td-consejo-cat">
+      <h3>📋 Antes del tatuaje</h3>
+      <div class="td-consejo"><p class="mb-0"><strong>Hidratación:</strong> Mantén la piel hidratada durante al menos una semana antes para facilitar el trabajo del artista.</p></div>
+      <div class="td-consejo"><p class="mb-0"><strong>Alimentación:</strong> Come bien antes de tu cita. Un nivel de azúcar bajo puede provocar mareos.</p></div>
+      <div class="td-consejo"><p class="mb-0"><strong>Alcohol:</strong> Evita consumir alcohol al menos 24 horas antes; adelgaza la sangre y complica el proceso.</p></div>
+      <div class="td-consejo"><p class="mb-0"><strong>Sol:</strong> Evita exposición solar intensa en la zona a tatuar los días previos. La piel quemada no se puede tatuar.</p></div>
+    </div>
+    <div class="td-consejo-cat">
+      <h3>🌿 Después del tatuaje</h3>
+      <div class="td-consejo"><p class="mb-0"><strong>Limpieza:</strong> Lava el tatuaje con agua tibia y jabón neutro 2–3 veces al día durante las primeras semanas.</p></div>
+      <div class="td-consejo"><p class="mb-0"><strong>Hidratante:</strong> Aplica crema sin fragancia en capa delgada. Nunca lo cubras en exceso.</p></div>
+      <div class="td-consejo"><p class="mb-0"><strong>Sol y agua:</strong> Evita sol directo y no sumerjas el tatuaje en albercas, mar o bañeras por al menos 3 semanas.</p></div>
+      <div class="td-consejo"><p class="mb-0"><strong>Rascado:</strong> Nunca rasques ni despegues la costra — es parte normal de la cicatrización.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modales -->
+<div class="td-modal-overlay" id="modal-conf">
+  <div class="td-modal-box">
+    <h3 class="td-modal-title" id="modal-conf-titulo"></h3>
+    <p id="modal-conf-msg" style="color:var(--td-text-muted);"></p>
+    <div class="td-modal-footer">
+      <button class="td-btn-outline td-btn-sm" onclick="cerrarModalConf()">Cancelar</button>
+      <button class="td-btn-primary td-btn-sm" onclick="confirmarAccion()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<div class="td-modal-overlay" id="modal-edit-com">
+  <div class="td-modal-box">
+    <button class="td-modal-close" onclick="cerrarModalEditCom()">&times;</button>
+    <h3 class="td-modal-title">Editar comentario</h3>
+    <textarea id="textarea-edit-com" class="form-control td-form-control" rows="4" maxlength="500" style="resize:none;"></textarea>
+    <div style="color:var(--td-text-muted);font-size:.8rem;text-align:right;margin-top:4px;"><span id="cnt-edit-com">0</span>/500</div>
+    <div class="td-modal-footer">
+      <button class="td-btn-outline td-btn-sm" onclick="cerrarModalEditCom()">Cancelar</button>
+      <button class="td-btn-primary td-btn-sm" onclick="guardarEditCom()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Zoom -->
+<div id="modal-zoom" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;cursor:zoom-out;" onclick="cerrarZoom()">
+  <button onclick="cerrarZoom()" style="position:absolute;top:16px;right:20px;background:none;border:none;color:#fff;font-size:2rem;">&times;</button>
+  <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:20px;">
+    <img id="img-zoom" src="" alt="" style="max-width:90vw;max-height:90vh;object-fit:contain;border-radius:8px;">
+  </div>
+</div>
+
+<!-- Compartir -->
+<div class="td-modal-overlay" id="modal-compartir">
+  <div class="td-modal-box" style="max-width:340px;text-align:center;">
+    <button class="td-modal-close" onclick="cerrarCompartir()">&times;</button>
+    <h3 class="td-modal-title">Compartir post</h3>
+    <div class="d-flex flex-column gap-2 mt-3">
+      <a id="share-fb" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;padding:12px;background:#1877f2;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;"><i class="bi bi-facebook"></i>Facebook</a>
+      <a id="share-tw" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;padding:12px;background:#000;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;"><i class="bi bi-twitter-x"></i>X / Twitter</a>
+      <a id="share-pi" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;padding:12px;background:#e60023;color:#fff;border-radius:8px;text-decoration:none;font-weight:600;"><i class="bi bi-pinterest"></i>Pinterest</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+// ═══════════════ TABS ═══════════════
+document.querySelectorAll('.td-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+        document.querySelectorAll('.td-tab').forEach(t=>t.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(p=>{p.classList.add('d-none');p.classList.remove('active');});
+        tab.classList.add('active');
+        document.getElementById('tab-'+tab.dataset.tab).classList.remove('d-none');
+    });
+});
+
+// ═══════════════ FEED ═══════════════
+let tipoFeed='reciente', estiloFeed='';
+
+function renderFeed(posts){
+    const c=document.getElementById('feed-posts');
+    if(!posts||!posts.length){c.innerHTML='<div class="text-center py-5" style="color:var(--td-text-muted);">No hay posts para mostrar</div>';return;}
+    c.innerHTML=posts.map(p=>{
+        const fecha=new Date(p.fecha_publicacion).toLocaleDateString('es-ES');
+        const liked=p.ya_dio_like?'liked':'';
+        return`<div class="td-post-card" data-post-id="${p.id_post}">
+            <div class="td-post-header">
+                <img src="${p.foto_perfil||'img/perfiles/default.png'}" alt="${p.artista_nombre}" class="td-avatar td-avatar-xs" style="cursor:pointer;" onclick="window.location.href='perfil-artista.html?id=${p.id_artista}'">
+                <div class="flex-grow-1" style="cursor:pointer;" onclick="window.location.href='perfil-artista.html?id=${p.id_artista}'">
+                    <div style="font-weight:600;font-size:.9rem;">${p.artista_nombre}</div>
+                    <div style="color:var(--td-text-muted);font-size:.78rem;">${fecha}${p.estilo_nombre?` · <span style="color:var(--td-accent-red);">${p.estilo_nombre}</span>`:''}</div>
+                </div>
+            </div>
+            <div class="position-relative">
+                <img src="${p.imagen}" alt="${p.titulo||''}" class="td-post-img" onclick="abrirZoom('${p.imagen}')" onerror="this.style.background='rgba(196,30,58,0.1)'">
+            </div>
+            <div class="td-post-body">
+                <p style="margin:0 0 8px;font-size:.9rem;line-height:1.5;">${p.descripcion||''}</p>
+            </div>
+            <div class="td-post-actions">
+                <button class="td-like-btn ${liked}" onclick="TattooDay.toggleLike(${p.id_post},event)" style="display:flex;align-items:center;gap:6px;">
+                    <i class="bi bi-heart${p.ya_dio_like?'-fill':''}"></i>
+                    <span class="num-likes" style="font-size:.88rem;color:var(--td-text-muted);">${p.num_likes||p.likes_actuales||0}</span>
+                </button>
+                <button onclick="toggleComentarios(${p.id_post},event)" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--td-text-muted);font-size:.88rem;">
+                    <i class="bi bi-chat"></i><span data-com-count>${p.num_comentarios||0}</span>
+                </button>
+                <button onclick="abrirCompartir(${p.id_post},'${(p.descripcion||'').replace(/'/g,"\\'")}');event.stopPropagation();" style="background:none;border:none;cursor:pointer;color:var(--td-text-muted);" title="Compartir">
+                    <i class="bi bi-share"></i>
+                </button>
+            </div>
+            <div id="comentarios-${p.id_post}" class="d-none" style="border-top:1px solid var(--td-border);padding:14px 16px;">
+                <div class="comentarios-lista mb-3" style="max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;"></div>
+                <div class="d-flex gap-2">
+                    <input type="text" class="form-control td-form-control comentario-input flex-grow-1" placeholder="Escribe un comentario..." data-post="${p.id_post}" style="font-size:.85rem;padding:8px 14px !important;">
+                    <button class="td-btn-primary td-btn-sm" onclick="enviarComentario(${p.id_post},event)">Enviar</button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+async function cargarFeed(tipo,estilo){
+    document.getElementById('feed-loading').classList.remove('d-none');
+    const posts=await TattooDay.cargarFeed(tipo,estilo,20,0);
+    document.getElementById('feed-loading').classList.add('d-none');
+    renderFeed(posts);
+}
+
+document.querySelectorAll('.td-feed-tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+        document.querySelectorAll('.td-feed-tab').forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+        tipoFeed=tab.dataset.feedType;
+        cargarFeed(tipoFeed,estiloFeed);
+    });
+});
+document.querySelectorAll('.td-filter-pill').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        document.querySelectorAll('.td-filter-pill').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        estiloFeed=btn.dataset.estilo||'';
+        cargarFeed(tipoFeed,estiloFeed);
+    });
+});
+
+// ═══════════════ COMENTARIOS ═══════════════
+function toggleComentarios(idPost,event){
+    event.stopPropagation();
+    const sec=document.getElementById(`comentarios-${idPost}`);
+    if(sec.classList.contains('d-none')){sec.classList.remove('d-none');cargarComentarios(idPost);}
+    else sec.classList.add('d-none');
+}
+async function cargarComentarios(idPost){
+    const res=await TattooDay.apiFetch(`comentarios.php?post=${idPost}`);
+    const comentarios=res.data||[];
+    const lista=document.querySelector(`#comentarios-${idPost} .comentarios-lista`);
+    const s=await TattooDay.refreshSession();
+    lista.innerHTML=comentarios.length?comentarios.map(c=>`
+        <div class="td-comment d-flex gap-2 align-items-start">
+            <img src="${c.foto_perfil||'img/perfiles/default.png'}" class="td-avatar td-avatar-xs flex-shrink-0">
+            <div class="flex-grow-1">
+                <div style="font-weight:600;font-size:.82rem;">${c.nombre} <span style="color:var(--td-text-muted);font-weight:400;">${new Date(c.fecha).toLocaleDateString('es-ES')}</span></div>
+                <div style="font-size:.88rem;line-height:1.5;">${c.contenido}</div>
+            </div>
+            ${s.id===c.id_usuario?`<div class="dropdown"><button class="btn btn-sm" style="background:none;border:none;color:var(--td-text-muted);" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button><ul class="dropdown-menu dropdown-menu-end" style="background:#1a1a1a;border:1px solid var(--td-border);"><li><button class="dropdown-item" style="color:var(--td-text-light);" onclick="abrirEditCom(${c.id_comentario},'${c.contenido.replace(/'/g,"\\'")}',${idPost})"><i class="bi bi-pencil me-2"></i>Editar</button></li><li><button class="dropdown-item" style="color:var(--td-accent-red);" onclick="borrarCom(${c.id_comentario},${idPost})"><i class="bi bi-trash me-2"></i>Eliminar</button></li></ul></div>`:''}
+        </div>`).join(''):'<p style="color:var(--td-text-muted);font-size:.85rem;text-align:center;">Sin comentarios aún</p>';
+}
+async function enviarComentario(idPost,event){
+    event.preventDefault();
+    const input=document.querySelector(`#comentarios-${idPost} .comentario-input`);
+    const contenido=input.value.trim();
+    if(!contenido){TattooDay.notify('Escribe un comentario',{type:'warning'});return;}
+    const res=await TattooDay.apiFetch('comentarios.php',{method:'POST',body:JSON.stringify({id_post:idPost,contenido})});
+    if(res.ok){input.value='';cargarComentarios(idPost);TattooDay.notify('Comentario publicado',{type:'success'});}
+    else TattooDay.notify(res.data?.error||'Error',{type:'error'});
+}
+let _confAccion=null,_confParams=null,_editComInfo=null;
+function mostrarConf(titulo,msg,accion,params){_confAccion=accion;_confParams=params;document.getElementById('modal-conf-titulo').textContent=titulo;document.getElementById('modal-conf-msg').textContent=msg;document.getElementById('modal-conf').classList.add('active');}
+function cerrarModalConf(){document.getElementById('modal-conf').classList.remove('active');_confAccion=null;}
+function confirmarAccion(){if(_confAccion&&typeof window[_confAccion]==='function')window[_confAccion](...(_confParams||[]));cerrarModalConf();}
+function borrarCom(id,idPost){mostrarConf('Eliminar comentario','¿Seguro que deseas eliminar este comentario?','_ejecutarBorrarCom',[id,idPost]);}
+async function _ejecutarBorrarCom(id,idPost){const res=await TattooDay.apiFetch('comentarios.php',{method:'DELETE',body:JSON.stringify({id_comentario:id})});if(res.ok){TattooDay.notify('Comentario eliminado',{type:'success'});cargarComentarios(idPost);}else TattooDay.notify('Error',{type:'error'});}
+function abrirEditCom(id,contenido,idPost){_editComInfo={id,idPost};document.getElementById('textarea-edit-com').value=contenido;document.getElementById('cnt-edit-com').textContent=contenido.length;document.getElementById('modal-edit-com').classList.add('active');}
+function cerrarModalEditCom(){document.getElementById('modal-edit-com').classList.remove('active');_editComInfo=null;}
+document.getElementById('textarea-edit-com').addEventListener('input',e=>document.getElementById('cnt-edit-com').textContent=e.target.value.length);
+async function guardarEditCom(){const contenido=document.getElementById('textarea-edit-com').value.trim();if(!contenido){TattooDay.notify('No puede estar vacío',{type:'warning'});return;}const res=await TattooDay.apiFetch('comentarios.php',{method:'PUT',body:JSON.stringify({id_comentario:_editComInfo.id,contenido})});if(res.ok){TattooDay.notify('Comentario actualizado',{type:'success'});cargarComentarios(_editComInfo.idPost);cerrarModalEditCom();}else TattooDay.notify('Error',{type:'error'});}
+
+// ═══════════════ ARTISTAS ═══════════════
+const CIUDADES_MAP={
+    'Aguascalientes':['Aguascalientes','Calvillo'],'Baja California':['Tijuana','Mexicali','Ensenada'],'Baja California Sur':['La Paz','Los Cabos'],
+    'Campeche':['Campeche','Ciudad del Carmen'],'Chiapas':['Tuxtla Gutiérrez','San Cristóbal','Tapachula'],'Chihuahua':['Chihuahua','Ciudad Juárez','Delicias'],
+    'Ciudad de México':['Centro','Coyoacán','Benito Juárez','Cuauhtémoc','Iztapalapa'],'Coahuila':['Saltillo','Torreón','Monclova'],'Colima':['Colima','Manzanillo'],
+    'Durango':['Durango','Gómez Palacio'],'Estado de México':['Toluca','Naucalpán','Ecatepec','Tlalnepantla'],'Guanajuato':['León','Guanajuato','Irapuato','San Miguel de Allende'],
+    'Guerrero':['Acapulco','Chilpancingo','Zihuatanejo'],'Hidalgo':['Pachuca','Tulancingo'],'Jalisco':['Guadalajara','Puerto Vallarta','Zapopan'],
+    'Michoacán':['Morelia','Uruapan'],'Morelos':['Cuernavaca','Jiutepec'],'Nayarit':['Tepic','Bahía de Banderas'],
+    'Nuevo León':['Monterrey','San Nicolás','San Pedro','Guadalupe'],'Oaxaca':['Oaxaca de Juárez','Salina Cruz'],'Puebla':['Puebla','Cholula','Tehuacán'],
+    'Querétaro':['Querétaro','San Juan del Río'],'Quintana Roo':['Cancún','Playa del Carmen','Tulum','Chetumal'],'San Luis Potosí':['San Luis Potosí','Ciudad Valles'],
+    'Sinaloa':['Culiacán','Mazatlán','Los Mochis'],'Sonora':['Hermosillo','Obregón'],'Tabasco':['Villahermosa','Comalcalco'],
+    'Tamaulipas':['Ciudad Victoria','Tampico','Matamoros','Reynosa'],'Tlaxcala':['Tlaxcala','Apizaco'],'Veracruz':['Veracruz','Xalapa','Orizaba'],
+    'Yucatán':['Mérida','Progreso'],'Zacatecas':['Zacatecas','Fresnillo']
+};
+document.getElementById('filtro-estado').addEventListener('change',function(){
+    const ciudades=CIUDADES_MAP[this.value]||[];
+    const sel=document.getElementById('filtro-ciudad');
+    if(ciudades.length){sel.innerHTML='<option value="">Todas las ciudades</option>'+ciudades.map(c=>`<option>${c}</option>`).join('');sel.classList.remove('d-none');}
+    else sel.classList.add('d-none');
+    filtrarArtistas();
+});
+['filtro-nombre','filtro-ciudad'].forEach(id=>document.getElementById(id).addEventListener('change',filtrarArtistas));
+document.getElementById('filtro-nombre').addEventListener('input',filtrarArtistas);
+
+async function filtrarArtistas(){
+    const nombre=document.getElementById('filtro-nombre').value.trim();
+    const ciudad=document.getElementById('filtro-ciudad').value;
+    const estado=document.getElementById('filtro-estado').value;
+    const ub=ciudad||estado;
+    const res=await TattooDay.apiFetch(`artistas.php?nombre=${encodeURIComponent(nombre)}&ubicacion=${encodeURIComponent(ub)}`);
+    renderArtistas((res&&res.data)||[]);
+}
+function renderArtistas(lista){
+    const c=document.getElementById('resultados-artistas');
+    if(!lista.length){c.innerHTML='<p style="grid-column:1/-1;color:var(--td-text-muted);text-align:center;padding:40px 0;">No se encontraron artistas.</p>';return;}
+    c.innerHTML=lista.map(a=>`
+        <div class="td-ac" onclick="window.location.href='perfil-artista.html?id=${a.id_artista}'">
+            <div class="td-ac-cover" style="background-image:url('${a.foto_perfil||'img/portadas/default.jpg'}');"></div>
+            <div class="p-3 d-flex gap-3 align-items-center">
+                <img src="${a.foto_perfil||'img/perfiles/default.png'}" class="td-avatar td-avatar-sm flex-shrink-0">
+                <div>
+                    <div style="font-weight:700;font-size:.92rem;">${a.nombre}</div>
+                    <div style="color:var(--td-text-muted);font-size:.8rem;"><i class="bi bi-geo-alt me-1"></i>${a.direccion_estudio||'—'}</div>
+                    <div style="color:var(--td-text-muted);font-size:.78rem;margin-top:2px;">${a.estilos||''}</div>
+                </div>
+            </div>
+        </div>`).join('');
+}
+
+// ═══════════════ ESTILOS ═══════════════
+const DATOS_ESTILOS={
+    fineline:{titulo:'Fine Line',img:'img/estilos/fineline.jpg',desc:'Líneas extraordinariamente delgadas (0.35–1mm). La filosofía es "menos es más", priorizando la elegancia sutil sobre el impacto visual masivo.',historia:'Revolucionó el tatuaje alrededor de 2010–2012, impulsado por máquinas rotativas de alta frecuencia e Instagram.',dato:'El 68% de los tatuajes Fine Line son el primer tatuaje de la persona.'},
+    old_school:{titulo:'Old School',img:'img/estilos/old_school.jpg',desc:'Líneas negras gruesas (3–5mm), paleta de colores vibrantes y composiciones bidimensionales altamente legibles. Estilo fundacional del tatuaje occidental.',historia:'Sailor Jerry (Norman Collins, 1911–1973) fusionó técnicas occidentales con orientales desde Honolulu en los años 30.',dato:'Un Old School bien aplicado mantiene su legibilidad más de 40 años.'},
+    realismo:{titulo:'Realismo',img:'img/estilos/realismo.jpg',desc:'Busca crear la ilusión de una fotografía mediante el dominio absoluto del claroscuro y la teoría del color aplicada a pigmentos dérmicos.',historia:'Pioneros como Nikko Hurtado (EE.UU.) y Dmitriy Samohin (Ucrania) establecieron los parámetros actuales desde los años 2000.',dato:'Un retrato realista puede contener hasta 3,000,000 micro-puntadas.'},
+    blackwork:{titulo:'Blackwork',img:'img/estilos/blackwork.jpg',desc:'Uso exclusivo de tinta negra: tribales étnicos, geometría sólida, blackout, dotwork y siluetas arquitectónicas.',historia:'Ötzi (3300 a.C.) tenía 61 tatuajes. Resurgimiento moderno en los 90 con influencias del graffiti y arte conceptual.',dato:'El blackout extremo puede requerir más de 200 horas de sesión.'},
+    tribal:{titulo:'Tribal',img:'img/estilos/tribal.jpg',desc:'Sistema de comunicación complejo donde cada patrón transmite linaje, estatus social, logros personales y creencias espirituales.',historia:"El Tā Moko maorí era tallado con cinceles que escarificaban la piel. El Pe'a polinesio tomaba meses en completarse.",dato:'Ciertos diseños samoanos solo pueden usarse por descendientes de jefes.'},
+    geometrico:{titulo:'Geométrico',img:'img/estilos/geometrico.jpg',desc:'Geometría Sagrada (proporción áurea, Fibonacci), Arquitectónica (ilusiones ópticas) y Fractal (patrones recursivos basados en sistemas naturales).',historia:'Egipto (2500 a.C.) usaba triángulos sagrados. Las culturas islámicas perfeccionaron los patrones girih medievales.',dato:'Algunos patrones solo se ven completos en posiciones corporales específicas.'},
+    lettering:{titulo:'Lettering',img:'img/estilos/lettering.jpg',desc:'Transforma la tipografía en arte escultórico sobre la piel: Script, Blackletter, Serif, Sans Serif y Manuscrita personalizada.',historia:'Roma marcaba esclavos con texto. El S.XX desarrolló estilos de prisión y contracultura punk.',dato:'Algunos artistas crean fuentes exclusivas basadas en la escritura del propio cliente.'}
+};
+function verEstilo(key){
+    const e=DATOS_ESTILOS[key]; if(!e)return;
+    document.getElementById('dash-estilo-img').src=e.img;
+    document.getElementById('dash-estilo-body').innerHTML=`
+        <h2 class="font-bebas mb-1" style="font-size:1.8rem;letter-spacing:2px;color:var(--td-accent-red);">${e.titulo}</h2>
+        <div class="td-divider"></div>
+        <h6 style="text-transform:uppercase;letter-spacing:1px;color:var(--td-text-muted);font-size:.78rem;margin-bottom:6px;">Concepto</h6>
+        <p style="line-height:1.7;">${e.desc}</p>
+        <h6 style="text-transform:uppercase;letter-spacing:1px;color:var(--td-text-muted);font-size:.78rem;margin-bottom:6px;margin-top:16px;">Historia</h6>
+        <p style="line-height:1.7;">${e.historia}</p>
+        <div style="background:rgba(196,30,58,.1);border-left:3px solid var(--td-accent-red);padding:12px 16px;border-radius:0 8px 8px 0;margin-top:16px;">
+            <i class="bi bi-lightning-fill me-2" style="color:var(--td-accent-red);"></i>
+            <strong>¿Sabías que?</strong> ${e.dato}
+        </div>`;
+    document.getElementById('modal-estilo-dashboard').classList.add('active');
+    document.body.style.overflow='hidden';
+}
+function cerrarEstiloModal(){document.getElementById('modal-estilo-dashboard').classList.remove('active');document.body.style.overflow='';}
+document.getElementById('modal-estilo-dashboard').addEventListener('click',e=>{if(e.target===e.currentTarget)cerrarEstiloModal();});
+
+// ═══════════════ ZOOM / COMPARTIR ═══════════════
+function abrirZoom(src){document.getElementById('img-zoom').src=src;document.getElementById('modal-zoom').style.display='block';document.body.style.overflow='hidden';}
+function cerrarZoom(){document.getElementById('modal-zoom').style.display='none';document.body.style.overflow='';}
+function abrirCompartir(id,desc){
+    const url=encodeURIComponent(location.origin+location.pathname+'?post='+id);
+    const txt=encodeURIComponent('¡Mira este tatuaje en TattooDay! '+desc);
+    document.getElementById('share-fb').href=`https://www.facebook.com/sharer/sharer.php?u=${url}`;
+    document.getElementById('share-tw').href=`https://twitter.com/intent/tweet?url=${url}&text=${txt}`;
+    document.getElementById('share-pi').href=`https://pinterest.com/pin/create/button/?url=${url}&description=${txt}`;
+    document.getElementById('modal-compartir').classList.add('active');
+}
+function cerrarCompartir(){document.getElementById('modal-compartir').classList.remove('active');}
+document.getElementById('modal-compartir').addEventListener('click',e=>{if(e.target===e.currentTarget)cerrarCompartir();});
+document.getElementById('modal-conf').addEventListener('click',e=>{if(e.target===e.currentTarget)cerrarModalConf();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){cerrarZoom();cerrarCompartir();cerrarModalConf();cerrarModalEditCom();cerrarEstiloModal();}});
+
+// ═══════════════ INIT ═══════════════
+document.addEventListener('DOMContentLoaded',async()=>{
+    const s=await TattooDay.refreshSession();
+    if(!s.autenticado){window.location.href='login.html';return;}
+    if(s.rol!=='cliente'){window.location.href='mi-perfil-artista.html';return;}
+    document.getElementById('nombre-usuario').textContent=(s.nombre||'Usuario').toUpperCase();
+    if(!sessionStorage.getItem('notif_dismissed')){
+        const msgs=['¡Bienvenido a TattooDay! Explora artistas y guarda favoritos.','Recuerda verificar el número SSA del artista antes de agendar.','Visita Consejos para prepararte para tu tatuaje.'];
+        document.getElementById('texto-notif').textContent=msgs[Math.floor(Math.random()*msgs.length)];
+        document.getElementById('banner-notif').classList.remove('d-none');
+    }
+    cargarFeed('reciente','');
+    const ra=await TattooDay.apiFetch('artistas.php');
+    renderArtistas((ra&&ra.data)||[]);
+
+    // ── Contadores en tiempo real (cada 20s) ──
+    setInterval(async()=>{
+        const tarjetas=document.querySelectorAll('.td-post-card[data-post-id]');
+        if(!tarjetas.length) return;
+        const res=await TattooDay.apiFetch(`feed.php?tipo=${tipoFeed||'reciente'}&limit=20&offset=0`);
+        const posts=res.data;
+        if(!Array.isArray(posts)) return;
+        posts.forEach(p=>{
+            const card=document.querySelector(`.td-post-card[data-post-id="${p.id_post}"]`);
+            if(!card) return;
+            const spanLikes=card.querySelector('.num-likes');
+            if(spanLikes) spanLikes.textContent=p.num_likes||p.likes_actuales||0;
+            const spanComs=card.querySelector('[data-com-count]');
+            if(spanComs) spanComs.textContent=p.num_comentarios||0;
+            const btnLike=card.querySelector('.td-like-btn');
+            if(btnLike){
+                btnLike.classList.toggle('liked',!!p.ya_dio_like);
+                const icon=btnLike.querySelector('i');
+                if(icon) icon.className=`bi bi-heart${p.ya_dio_like?'-fill':''}`;
+            }
+        });
+    }, 20000);
+});
+</script>
+</body>
+</html>

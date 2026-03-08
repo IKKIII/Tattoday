@@ -1,0 +1,24 @@
+/* Badges y etiquetas TattooDay */
+
+.badge-td {
+  display: inline-block;
+  padding: 0.35em 0.8em;
+  font-size: 0.85em;
+  font-weight: 600;
+  border-radius: 0.75em;
+  background: var(--color-accent);
+  color: #fff;
+  margin-right: 0.5em;
+}
+.badge-td-fav {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+.badge-td-like {
+  background: var(--color-accent);
+  color: #fff;
+}
+.badge-td-status {
+  background: var(--color-navy-light, #1a2535);
+  color: var(--color-light);
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Usuario — TattooDay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/tattooday.css" rel="stylesheet">
+</head>
+<body class="td-page-bg">
+
+<nav class="navbar navbar-expand-lg td-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">TATTOODAY</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="bi bi-list text-light fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="td-btn-outline ms-2 td-btn-sm" href="login.html">Ya tengo cuenta</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="td-auth-page">
+  <div style="width:100%;max-width:440px;">
+    <div class="text-center mb-4 td-anim-down">
+      <a href="elige-rol.html" style="color:var(--td-text-muted);font-size:0.85rem;text-decoration:none;">
+        <i class="bi bi-arrow-left me-1"></i>Cambiar tipo de cuenta
+      </a>
+      <p class="font-marker mb-1 mt-3" style="color:var(--td-accent-red);font-size:1.1rem;">Únete gratis</p>
+      <h1 class="td-section-title">CREAR CUENTA</h1>
+      <div class="td-divider mx-auto"></div>
+    </div>
+
+    <div class="td-form-container td-anim-up">
+      <form id="formRegistro">
+        <div class="mb-3">
+          <label class="td-label">Nombre de usuario</label>
+          <div class="td-search-box">
+            <i class="bi bi-at td-search-icon"></i>
+            <input type="text" id="nombre_usuario" class="form-control td-form-control"
+                   placeholder="@tunombre" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="td-label">Correo electrónico</label>
+          <div class="td-search-box">
+            <i class="bi bi-envelope td-search-icon"></i>
+            <input type="email" id="correo" class="form-control td-form-control"
+                   placeholder="tu@correo.com" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="td-label">Contraseña</label>
+          <div class="td-search-box">
+            <i class="bi bi-lock td-search-icon"></i>
+            <input type="password" id="contrasena" class="form-control td-form-control"
+                   placeholder="Mínimo 6 caracteres" minlength="6" required>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="td-label">Repetir contraseña</label>
+          <div class="td-search-box">
+            <i class="bi bi-lock-fill td-search-icon"></i>
+            <input type="password" id="contrasena2" class="form-control td-form-control"
+                   placeholder="Confirma tu contraseña" minlength="6" required>
+          </div>
+        </div>
+        <button type="submit" class="td-btn-primary w-100">
+          <i class="bi bi-person-check me-2"></i>Crear cuenta
+        </button>
+      </form>
+      <p class="text-center mt-3 mb-0" style="color:var(--td-text-muted);font-size:0.85rem;">
+        ¿Ya tienes cuenta?
+        <a href="login.html" style="color:var(--td-accent-red);font-weight:600;text-decoration:none;">Inicia sesión</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.getElementById('formRegistro').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const nombre_usuario = document.getElementById('nombre_usuario').value.trim();
+    const correo         = document.getElementById('correo').value.trim();
+    const pass1          = document.getElementById('contrasena').value;
+    const pass2          = document.getElementById('contrasena2').value;
+    if (pass1 !== pass2)         { TattooDay.notify('Las contraseñas no coinciden', {type:'warning'}); return; }
+    if (pass1.length < 6)        { TattooDay.notify('Mínimo 6 caracteres', {type:'warning'}); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) { TattooDay.notify('Correo inválido', {type:'warning'}); return; }
+    try {
+        const res  = await fetch('registro.php', { method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ tipo:'cliente', nombre:nombre_usuario, correo, contrasena:pass1 }) });
+        const data = await res.json();
+        if (data.exito) { TattooDay.notify('¡Registro exitoso! Bienvenido, ' + nombre_usuario, {type:'success'}); setTimeout(() => window.location.href = 'login.html', 1200); }
+        else            { TattooDay.notify(data.error || 'Error al registrar', {type:'error'}); }
+    } catch { TattooDay.notify('Error de conexión', {type:'error'}); }
+});
+</script>
+</body>
+</html>

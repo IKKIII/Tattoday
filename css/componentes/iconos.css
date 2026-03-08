@@ -1,0 +1,24 @@
+/* Iconos SVG personalizados TattooDay */
+
+.icon-td {
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: middle;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2;
+  margin-right: 0.25em;
+}
+.icon-td-lg {
+  width: 2em;
+  height: 2em;
+}
+.icon-td-gold {
+  color: var(--color-gold);
+}
+.icon-td-accent {
+  color: var(--color-accent);
+}
+.icon-td-navy {
+  color: var(--color-navy);
+}

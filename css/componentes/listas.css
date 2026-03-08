@@ -1,0 +1,25 @@
+/* Listas y grids TattooDay */
+
+.list-td {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.list-td-item {
+  padding: 1em 1.5em;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: var(--color-light);
+}
+.grid-td {
+  display: grid;
+  gap: 2rem;
+}
+.grid-td-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.grid-td-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid-td-4 {
+  grid-template-columns: repeat(4, 1fr);
+}

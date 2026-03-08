@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información — TattooDay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/tattooday.css" rel="stylesheet">
+    <style>
+        .td-dev-card {
+            background: var(--td-bg-card);
+            border: 1px solid var(--td-border);
+            border-radius: var(--td-radius);
+            padding: 28px 24px;
+            text-align: center;
+            transition: all var(--td-transition);
+        }
+        .td-dev-card:hover {
+            border-color: var(--td-accent-red);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(196,30,58,.18);
+        }
+        .td-func-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--td-border);
+        }
+        .td-func-item:last-child { border-bottom: none; }
+        .td-func-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            background: rgba(196,30,58,.12);
+            border: 1px solid rgba(196,30,58,.25);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+        .td-tech-badge {
+            display: inline-block;
+            background: rgba(255,255,255,.05);
+            border: 1px solid var(--td-border);
+            color: var(--td-text-muted);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: .82rem;
+            font-family: 'Roboto Condensed', sans-serif;
+            transition: all .25s;
+        }
+        .td-tech-badge:hover {
+            background: rgba(196,30,58,.12);
+            border-color: var(--td-accent-red);
+            color: var(--td-accent-red);
+        }
+    </style>
+</head>
+<body class="td-page-bg">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg td-navbar sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">TATTOODAY</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="bi bi-list text-light fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link active" href="informacion.html"><i class="bi bi-info-circle me-1"></i>Información</a></li>
+        <li class="nav-item d-none" id="navItemInicio"><a class="nav-link" href="inicio-usuario.html"><i class="bi bi-house me-1"></i>Inicio</a></li>
+        <li class="nav-item d-none" id="navItemPerfil"><a class="nav-link" href="#" onclick="irPerfil();return false;"><i class="bi bi-person-circle me-1"></i>Mi Perfil</a></li>
+        <li class="nav-item" id="navItemLogin"><a class="td-btn-outline ms-2 td-btn-sm" href="login.html">Iniciar sesión</a></li>
+        <li class="nav-item" id="navItemRegistro"><a class="td-btn-primary ms-2 td-btn-sm" href="elige-rol.html">Registrarse</a></li>
+        <li class="nav-item d-none" id="navItemSalir"><a class="nav-link" href="#" onclick="TattooDay.logout();return false;" style="color:var(--td-text-muted)!important;font-size:.85rem;"><i class="bi bi-box-arrow-right me-1"></i>Salir</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="td-profile-header" style="padding: 80px 0 56px;">
+  <div class="container text-center td-anim-down">
+    <p class="font-marker mb-2" style="color:var(--td-accent-red);font-size:1.1rem;">Conoce el proyecto</p>
+    <h1 class="td-section-title" style="font-size:clamp(2.5rem,6vw,4rem);">SOBRE TATTOODAY</h1>
+    <div class="td-divider mx-auto"></div>
+    <p class="td-section-sub mx-auto" style="max-width:580px;">
+      La red social de tatuajes más completa de México. Conectamos artistas del tatuaje con personas que buscan el diseño perfecto para su piel.
+    </p>
+  </div>
+</section>
+
+<!-- ── Misión y visión ── -->
+<section class="td-section">
+  <div class="container">
+    <div class="row g-4 align-items-center td-stagger">
+      <div class="col-lg-6">
+        <p class="font-marker mb-1" style="color:var(--td-accent-red);">¿Qué es?</p>
+        <h2 class="td-section-title">NUESTRA MISIÓN</h2>
+        <div class="td-divider"></div>
+        <p style="color:var(--td-text-muted);line-height:1.8;font-size:.97rem;">
+          TattooDay nació con una sola idea: eliminar la brecha entre los talentosos artistas del tatuaje en México y las personas que no saben cómo encontrarlos. En muchos casos, los mejores artistas no tienen presencia digital sólida, mientras que los clientes potenciales pierden horas buscando en redes sin filtros útiles.
+        </p>
+        <p style="color:var(--td-text-muted);line-height:1.8;font-size:.97rem;">
+          Somos una plataforma de red social especializada donde los artistas pueden mostrar su trabajo con un perfil profesional verificado, y los usuarios pueden descubrir, filtrar y contactar a artistas por estilo, estado y ciudad — todo en un solo lugar.
+        </p>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="td-card p-4 text-center">
+              <div class="td-stat-num">500+</div>
+              <div class="td-stat-lbl">Artistas registrados</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="td-card p-4 text-center">
+              <div class="td-stat-num">32</div>
+              <div class="td-stat-lbl">Estados de México</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="td-card p-4 text-center">
+              <div class="td-stat-num">7</div>
+              <div class="td-stat-lbl">Estilos cubiertos</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="td-card p-4 text-center">
+              <div class="td-stat-num">100%</div>
+              <div class="td-stat-lbl">Gratuito</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Funcionalidades ── -->
+<section class="td-section-sm" style="background:rgba(255,255,255,.02);border-top:1px solid var(--td-border);border-bottom:1px solid var(--td-border);">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="td-section-title">¿QUÉ PUEDES HACER?</h2>
+      <div class="td-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <h5 class="font-roboto mb-3" style="text-transform:uppercase;letter-spacing:1px;color:var(--td-accent-red);">
+          <i class="bi bi-person me-2"></i>Como Usuario
+        </h5>
+        <div class="td-func-item">
+          <div class="td-func-icon"><i class="bi bi-search" style="color:var(--td-accent-red);"></i></div>
+          <div><div style="font-weight:600;margin-bottom:4px;">Buscar artistas</div><div style="color:var(--td-text-muted);font-size:.88rem;line-height:1.6;">Filtra por nombre, estado, ciudad y estilo de tatuaje en tiempo real.</div></div>
+        </div>
+        <div class="td-func-item">
+          <div class="td-func-icon"><i class="bi bi-heart" style="color:var(--td-accent-red);"></i></div>
+          <div><div style="font-weight:600;margin-bottom:4px;">Guardar favoritos</div><div style="color:var(--td-text-muted);font-size:.88rem;line-height:1.6;">Agrega artistas a tu lista de favoritos y recibe sus novedades en el feed.</div></div>
+        </div>
+        <div class="td-func-item">
+          <div class="td-func-icon"><i class="bi bi-chat" style="color:var(--td-accent-red);"></i></div>
+          <div><div style="font-weight:600;margin-bottom:4px;">Comentar y dar likes</div><div style="color:var(--td-text-muted);font-size:.88rem;line-height:1.6;">Interactúa con los posts: crea, edita y elimina tus propios comentarios.</div></div>
+        </div>
+        <div class="td-func-item">
+          <div class="td-func-icon"><i class="bi bi-images" style="color:var(--td-accent-red);"></i></div>
+          <div><div style="font-weight:600;margin-bottom:4px;">Álbumes de inspiración</div><div style="color:var(--td-text-muted);font-size:.88rem;line-height:1.6;">Crea colecciones temáticas con los trabajos que más te inspiran.</div></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <h5 class="font-roboto mb-3" style="text-transform:uppercase;letter-spacing:1px;color:var(--td-accent-red);">
+          <i class="bi bi-brush me-2"></i>Como Artista
+        </h5>
+        <div class="td-func-item">
+          <div class="td-func-icon"><i class="bi bi-person-badge" style="color:var(--td-accent-red);"></i></div>
+          <div><div style="font-weight:600;margin-bottom:4px;">Perfil profesional verificado</div><div style="color:var(--td-text-muted);font-size:.88rem;line-height:1.6;">Número SSA, estudio, estilos, Instagram, dirección y biografía completa.</div></div>
+        </div>
+        <div class="td-func-item">
+          <div class="td-func-icon"><i class="bi bi-upload" style="color:var(--td-accent-red);"></i></div>
+          <div><div style="font-weight:600;margin-bottom:4px;">Publicar portfolio</div><div style="color:var(--td-text-muted);font-size:.88rem;line-height:1.6;">Sube, edita y elimina tus trabajos. Fija hasta 3 posts destacados en tu perfil.</div></div>
+        </div>
+        <div class="td-func-item">
+          <div class="td-func-icon"><i class="bi bi-pin" style="color:var(--td-accent-red);"></i></div>
+          <div><div style="font-weight:600;margin-bottom:4px;">Posts fijados</div><div style="color:var(--td-text-muted);font-size:.88rem;line-height:1.6;">Destaca tus mejores 3 trabajos al tope de tu perfil para mayor visibilidad.</div></div>
+        </div>
+        <div class="td-func-item">
+          <div class="td-func-icon"><i class="bi bi-bell" style="color:var(--td-accent-red);"></i></div>
+          <div><div style="font-weight:600;margin-bottom:4px;">Notificaciones</div><div style="color:var(--td-text-muted);font-size:.88rem;line-height:1.6;">Recibe avisos cuando alguien comenta o interactúa con tus publicaciones.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Stack tecnológico ── -->
+<section class="td-section">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="td-section-title">TECNOLOGÍAS USADAS</h2>
+      <div class="td-divider mx-auto"></div>
+      <p class="td-section-sub">El proyecto está construido siguiendo una arquitectura MVC ligera con separación clara de responsabilidades.</p>
+    </div>
+    <div class="row g-4 align-items-start">
+      <div class="col-md-6 col-lg-3 text-center">
+        <div class="td-card p-4">
+          <div style="font-size:2.5rem;margin-bottom:12px;">🏗️</div>
+          <h6 class="font-bebas" style="font-size:1.2rem;letter-spacing:1px;color:var(--td-accent-red);">Estructura</h6>
+          <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
+            <span class="td-tech-badge">HTML5</span>
+            <span class="td-tech-badge">Bootstrap 5.3</span>
+            <span class="td-tech-badge">Bootstrap Icons</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 text-center">
+        <div class="td-card p-4">
+          <div style="font-size:2.5rem;margin-bottom:12px;">🎨</div>
+          <h6 class="font-bebas" style="font-size:1.2rem;letter-spacing:1px;color:var(--td-accent-red);">Estilos</h6>
+          <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
+            <span class="td-tech-badge">CSS3</span>
+            <span class="td-tech-badge">tattooday.css</span>
+            <span class="td-tech-badge">Google Fonts</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 text-center">
+        <div class="td-card p-4">
+          <div style="font-size:2.5rem;margin-bottom:12px;">⚡</div>
+          <h6 class="font-bebas" style="font-size:1.2rem;letter-spacing:1px;color:var(--td-accent-red);">Lógica</h6>
+          <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
+            <span class="td-tech-badge">JavaScript ES6+</span>
+            <span class="td-tech-badge">PHP 8</span>
+            <span class="td-tech-badge">Fetch API</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 text-center">
+        <div class="td-card p-4">
+          <div style="font-size:2.5rem;margin-bottom:12px;">🗄️</div>
+          <h6 class="font-bebas" style="font-size:1.2rem;letter-spacing:1px;color:var(--td-accent-red);">Base de datos</h6>
+          <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
+            <span class="td-tech-badge">MySQL / MariaDB</span>
+            <span class="td-tech-badge">PDO</span>
+            <span class="td-tech-badge">XAMPP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Equipo ── -->
+<section class="td-section-sm" style="background:rgba(255,255,255,.02);border-top:1px solid var(--td-border);">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="font-marker mb-1" style="color:var(--td-accent-red);">Las personas detrás</p>
+      <h2 class="td-section-title">EL EQUIPO</h2>
+      <div class="td-divider mx-auto"></div>
+      <p class="td-section-sub">Proyecto desarrollado como trabajo final de la materia de Desarrollo Web.</p>
+    </div>
+    <div class="row g-4 justify-content-center td-stagger">
+
+      <div class="col-md-6 col-lg-4">
+        <div class="td-dev-card">
+          <div class="td-avatar td-avatar-md mx-auto mb-3 d-flex align-items-center justify-content-center"
+               style="background:linear-gradient(135deg,var(--td-accent-red),var(--td-accent-crimson));font-size:1.8rem;border:none;box-shadow:none;">
+            👨‍💻
+          </div>
+          <h5 class="font-bebas mb-0" style="font-size:1.3rem;letter-spacing:1px;">Desarrollador 1</h5>
+          <p style="color:var(--td-accent-red);font-size:.82rem;font-weight:600;margin:4px 0 12px;">Frontend &amp; Diseño UI</p>
+          <p style="color:var(--td-text-muted);font-size:.86rem;line-height:1.6;">Responsable de la maquetación, sistema de diseño Bootstrap, biblioteca de componentes <code style="color:var(--td-accent-red);">tattooday.css</code> y experiencia de usuario.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="td-dev-card" style="border-color:var(--td-accent-red);">
+          <div class="td-avatar td-avatar-md mx-auto mb-3 d-flex align-items-center justify-content-center"
+               style="background:linear-gradient(135deg,var(--td-accent-red),var(--td-accent-crimson));font-size:1.8rem;border:none;box-shadow:none;">
+            👩‍💻
+          </div>
+          <h5 class="font-bebas mb-0" style="font-size:1.3rem;letter-spacing:1px;">Desarrollador 2</h5>
+          <p style="color:var(--td-accent-red);font-size:.82rem;font-weight:600;margin:4px 0 12px;">Backend &amp; Base de datos</p>
+          <p style="color:var(--td-text-muted);font-size:.86rem;line-height:1.6;">Responsable de la arquitectura PHP, endpoints REST, modelo de base de datos MySQL y seguridad de sesiones.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="td-dev-card">
+          <div class="td-avatar td-avatar-md mx-auto mb-3 d-flex align-items-center justify-content-center"
+               style="background:linear-gradient(135deg,var(--td-accent-red),var(--td-accent-crimson));font-size:1.8rem;border:none;box-shadow:none;">
+            🧑‍💻
+          </div>
+          <h5 class="font-bebas mb-0" style="font-size:1.3rem;letter-spacing:1px;">Desarrollador 3</h5>
+          <p style="color:var(--td-accent-red);font-size:.82rem;font-weight:600;margin:4px 0 12px;">Full Stack &amp; QA</p>
+          <p style="color:var(--td-text-muted);font-size:.86rem;line-height:1.6;">Responsable de la integración frontend–backend, lógica de JavaScript, pruebas funcionales y deploy local.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+      <p style="color:var(--td-text-muted);font-size:.88rem;">
+        <i class="bi bi-mortarboard me-2" style="color:var(--td-accent-red);"></i>
+        Proyecto académico · Materia: Desarrollo Web · 2025
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="td-footer">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <span class="td-footer-brand">TATTOODAY</span>
+      <div class="d-flex gap-3">
+        <a href="index.html" class="td-footer-link">Inicio</a>
+        <a href="elige-rol.html" class="td-footer-link">Registrarse</a>
+        <a href="login.html" class="td-footer-link">Iniciar sesión</a>
+      </div>
+      <p class="mb-0" style="color:var(--td-text-muted);font-size:.82rem;">
+        © 2025 TattooDay · Proyecto académico
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+(async () => {
+    try {
+        const d = (await (await fetch('auth.php')).json());
+        if (d.autenticado) {
+            ['navItemLogin','navItemRegistro'].forEach(id => document.getElementById(id)?.classList.add('d-none'));
+            ['navItemPerfil','navItemInicio','navItemSalir'].forEach(id => document.getElementById(id)?.classList.remove('d-none'));
+        }
+    } catch(_) {}
+})();
+async function irPerfil() {
+    const s = await TattooDay.refreshSession();
+    window.location.href = s.rol === 'artista' ? 'mi-perfil-artista.html' : 'mi-perfil-usuario.html';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Artista — TattooDay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/tattooday.css" rel="stylesheet">
+</head>
+<body class="td-page-bg">
+
+<nav class="navbar navbar-expand-lg td-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">TATTOODAY</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <i class="bi bi-list text-light fs-2"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item d-none" id="navItemPerfil"><a class="nav-link" href="#" onclick="irPerfil();return false;"><i class="bi bi-person-circle me-1"></i>Mi Perfil</a></li>
+        <li class="nav-item d-none" id="navItemInicio"><a class="nav-link" href="inicio-usuario.html"><i class="bi bi-house me-1"></i>Inicio</a></li>
+        <li class="nav-item" id="navItemLogin"><a class="td-btn-outline ms-2 td-btn-sm" href="login.html">Iniciar sesión</a></li>
+        <li class="nav-item" id="navItemReg"><a class="td-btn-primary ms-2 td-btn-sm" href="elige-rol.html">Registrarse</a></li>
+        <li class="nav-item d-none" id="navItemSalir"><a class="nav-link" href="#" onclick="TattooDay.logout();return false;" style="color:var(--td-text-muted)!important;font-size:.85rem;"><i class="bi bi-box-arrow-right me-1"></i>Salir</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-5" style="max-width:900px;padding-top:90px!important;">
+  <!-- Volver -->
+  <a href="javascript:history.back()" class="d-inline-flex align-items-center gap-2 mb-4 td-anim-up"
+     style="color:var(--td-text-muted);text-decoration:none;font-size:.88rem;">
+    <i class="bi bi-arrow-left"></i> Volver al buscador
+  </a>
+
+  <!-- Header perfil -->
+  <div class="td-card p-4 mb-4 td-anim-scale">
+    <div class="d-flex flex-column flex-md-row gap-4 align-items-start align-items-md-center">
+      <img id="foto-perfil" src="img/perfiles/default.png" alt="Artista"
+           class="td-avatar td-avatar-lg" style="flex-shrink:0;">
+      <div class="flex-grow-1">
+        <h1 class="font-bebas mb-1" id="nombre-artista" style="font-size:2.2rem;letter-spacing:2px;">Cargando...</h1>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span style="color:var(--td-text-muted);font-size:.88rem;"><i class="bi bi-building me-1"></i><span id="estudio-artista">—</span></span>
+          <span style="color:var(--td-text-muted);font-size:.88rem;"><i class="bi bi-telephone me-1"></i><span id="telefono-artista">—</span></span>
+        </div>
+        <div id="chips-estilos" class="d-flex flex-wrap gap-2 mb-3"></div>
+        <div class="d-flex gap-2 flex-wrap">
+          <a id="instagram-artista" href="#" target="_blank" class="td-social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+          <button id="btn-favorito" class="td-btn-outline td-btn-sm" onclick="toggleFavorito()" style="display:none;">
+            <i class="bi bi-heart me-1"></i>Agregar a favoritos
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="descripcion-artista" class="mt-3 pt-3" style="border-top:1px solid var(--td-border);color:var(--td-text-muted);line-height:1.7;"></div>
+  </div>
+
+  <!-- Trabajos -->
+  <h2 class="font-bebas mb-1" style="font-size:1.8rem;letter-spacing:2px;">TRABAJOS REALIZADOS</h2>
+  <div class="td-divider"></div>
+  <div class="td-galeria-grid td-stagger" id="galeria-trabajos">
+    <div class="td-skeleton td-skeleton-image" style="border-radius:10px;"></div>
+    <div class="td-skeleton td-skeleton-image" style="border-radius:10px;"></div>
+    <div class="td-skeleton td-skeleton-image" style="border-radius:10px;"></div>
+  </div>
+</div>
+
+<!-- Modal post -->
+<div class="td-modal-overlay" id="modalPost">
+  <div class="td-modal-box" style="max-width:600px;max-height:88vh;overflow-y:auto;padding:0;">
+    <button class="td-modal-close" onclick="cerrarModalPost()" style="z-index:2;">&times;</button>
+    <img id="modal-post-imagen" src="" alt="" style="width:100%;display:block;">
+    <div class="p-4">
+      <h3 id="modal-post-titulo" class="font-bebas mb-1" style="font-size:1.6rem;letter-spacing:1px;"></h3>
+      <div class="d-flex flex-wrap gap-3 mb-3" style="font-size:.88rem;color:var(--td-text-muted);">
+        <span><i class="bi bi-palette me-1" style="color:var(--td-accent-red);"></i><span id="modal-post-estilo"></span></span>
+        <span><i class="bi bi-calendar me-1" style="color:var(--td-accent-red);"></i><span id="modal-post-fecha"></span></span>
+        <span><i class="bi bi-heart-fill me-1" style="color:var(--td-accent-red);"></i><span id="modal-post-likes">0</span></span>
+        <span><i class="bi bi-chat me-1" style="color:var(--td-accent-red);"></i><span id="modal-post-coms">0</span></span>
+      </div>
+      <p id="modal-post-desc" style="color:var(--td-text-muted);line-height:1.7;"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Zoom imagen -->
+<div id="modal-zoom" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;cursor:zoom-out;" onclick="cerrarZoom()">
+  <button onclick="cerrarZoom()" style="position:absolute;top:16px;right:20px;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;">&times;</button>
+  <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:20px;">
+    <img id="img-zoom" src="" alt="" style="max-width:90vw;max-height:90vh;object-fit:contain;border-radius:8px;">
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+const ARTISTA_ID = parseInt(new URLSearchParams(location.search).get('id')) || 1;
+let trabajosActuales = [];
+
+// Navbar auth
+(async()=>{
+    try{
+        const d=(await(await fetch('auth.php')).json());
+        if(d.autenticado){
+            ['navItemLogin','navItemReg'].forEach(id=>document.getElementById(id)?.classList.add('d-none'));
+            ['navItemPerfil','navItemInicio','navItemSalir'].forEach(id=>document.getElementById(id)?.classList.remove('d-none'));
+            document.getElementById('btn-favorito').style.display='';
+        }
+    }catch(_){}
+})();
+async function irPerfil(){const s=await TattooDay.refreshSession();window.location.href=s.rol==='artista'?'mi-perfil-artista.html':'mi-perfil-usuario.html';}
+
+async function cargarPerfil(){
+    try{
+        const r=await fetch(`perfil.php?id=${ARTISTA_ID}`);
+        const p=await r.json();
+        if(!p)return;
+        document.getElementById('foto-perfil').src=p.foto_perfil||'img/perfiles/default.png';
+        document.getElementById('nombre-artista').textContent=p.nombre||'—';
+        document.getElementById('estudio-artista').textContent=p.nombre_estudio||'—';
+        document.getElementById('telefono-artista').textContent=p.telefono||'—';
+        document.getElementById('descripcion-artista').textContent=p.descripcion||'Sin descripción.';
+        const instaEl=document.getElementById('instagram-artista');
+        if(p.instagram&&p.instagram.trim()){instaEl.href='https://instagram.com/'+p.instagram.replace(/^@/,'');}else{instaEl.style.display='none';}
+        const chips=document.getElementById('chips-estilos');
+        chips.innerHTML=(p.estilos||'').split(',').filter(s=>s.trim()).map(e=>`<span class="td-tag">${e.trim()}</span>`).join('');
+    }catch(e){console.error(e);}
+}
+
+async function cargarTrabajos(){
+    try{
+        const r=await fetch(`posts.php?artista=${ARTISTA_ID}`);
+        const json=await r.json();
+        trabajosActuales=Array.isArray(json)?json:(json||[]);
+        const g=document.getElementById('galeria-trabajos');
+        if(!trabajosActuales.length){g.innerHTML='<p style="color:var(--td-text-muted);">No hay obras publicadas aún.</p>';return;}
+        g.innerHTML=trabajosActuales.map(p=>`
+            <div class="td-galeria-item" onclick="abrirPost(${p.id_post})">
+                <img src="${p.imagen}" alt="${p.descripcion||''}" onerror="this.style.opacity='0.3'">
+                <div class="td-galeria-item-overlay">
+                    <span style="color:#fff;font-size:.78rem;opacity:0;transition:opacity .3s;">
+                        <i class="bi bi-eye me-1"></i>Ver
+                    </span>
+                </div>
+            </div>`).join('');
+    }catch(e){console.error(e);}
+}
+
+async function cargarFavorito(){
+    try{
+        const r=await fetch(`favoritos.php?artista=${ARTISTA_ID}`);
+        const d=await r.json();
+        const btn=document.getElementById('btn-favorito');
+        if(d.estado){btn.innerHTML='<i class="bi bi-heart-fill me-1"></i>Guardado';}
+    }catch(_){}
+}
+
+async function toggleFavorito(){
+    try{
+        const r=await fetch('favoritos.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id_artista:ARTISTA_ID,accion:'toggle'})});
+        const d=await r.json();
+        if(d.exito){const btn=document.getElementById('btn-favorito');btn.innerHTML=d.estado?'<i class="bi bi-heart-fill me-1"></i>Guardado':'<i class="bi bi-heart me-1"></i>Agregar a favoritos';}
+    }catch(e){TattooDay.notify('Error al cambiar favorito',{type:'error'});}
+}
+
+function abrirPost(id){
+    const p=trabajosActuales.find(x=>x.id_post==id); if(!p)return;
+    document.getElementById('modal-post-imagen').src=p.imagen;
+    document.getElementById('modal-post-titulo').textContent=p.titulo||'Sin título';
+    document.getElementById('modal-post-estilo').textContent=p.estilo_nombre||'—';
+    document.getElementById('modal-post-fecha').textContent=new Date(p.fecha_publicacion||p.fecha).toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'});
+    document.getElementById('modal-post-likes').textContent=p.num_likes||0;
+    document.getElementById('modal-post-coms').textContent=p.num_comentarios||0;
+    document.getElementById('modal-post-desc').textContent=p.descripcion||'';
+    document.getElementById('modalPost').classList.add('active');
+}
+function cerrarModalPost(){document.getElementById('modalPost').classList.remove('active');}
+document.getElementById('modalPost').addEventListener('click',e=>{if(e.target===e.currentTarget)cerrarModalPost();});
+function abrirZoom(src){document.getElementById('img-zoom').src=src;document.getElementById('modal-zoom').style.display='block';document.body.style.overflow='hidden';}
+function cerrarZoom(){document.getElementById('modal-zoom').style.display='none';document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){cerrarModalPost();cerrarZoom();}});
+document.addEventListener('DOMContentLoaded',()=>{cargarPerfil();cargarTrabajos();cargarFavorito();});
+</script>
+</body>
+</html>

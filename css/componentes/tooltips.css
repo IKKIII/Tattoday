@@ -1,0 +1,13 @@
+/* Tooltips y popovers TattooDay */
+
+.tooltip-td {
+  position: absolute;
+  z-index: 1000;
+  background: var(--color-navy-light, #1a2535);
+  color: var(--color-light);
+  padding: 0.5em 1em;
+  border-radius: 0.75em;
+  font-size: 0.95em;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.12);
+  opacity: 0.95;
+}

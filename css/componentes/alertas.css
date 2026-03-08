@@ -1,0 +1,25 @@
+/* Alertas y mensajes TattooDay */
+
+.alert-td {
+  padding: 1.25em 2em;
+  border-radius: 1em;
+  font-weight: 600;
+  margin-bottom: 1em;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.12);
+}
+.alert-td-success {
+  background: #28a745;
+  color: #fff;
+}
+.alert-td-danger {
+  background: #d9534f;
+  color: #fff;
+}
+.alert-td-warning {
+  background: #f7b733;
+  color: var(--color-navy);
+}
+.alert-td-info {
+  background: var(--color-navy-light, #1a2535);
+  color: var(--color-light);
+}
